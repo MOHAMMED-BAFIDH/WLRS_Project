@@ -89,11 +89,35 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Admin\AddAdmin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\AddAdmin.Designer.cs">
+      <DependentUpon>AddAdmin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\AdminInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\AdminInfo.Designer.cs">
+      <DependentUpon>AdminInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\ListAdmin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\ListAdmin.Designer.cs">
+      <DependentUpon>ListAdmin.cs</DependentUpon>
+    </Compile>
     <Compile Include="Claims\AddClaim.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Claims\AddClaim.Designer.cs">
       <DependentUpon>AddClaim.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Claims\ClaimConfirmation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Claims\ClaimConfirmation.Designer.cs">
+      <DependentUpon>ClaimConfirmation.cs</DependentUpon>
     </Compile>
     <Compile Include="Claims\ClaimInfo.cs">
       <SubType>Form</SubType>
@@ -101,6 +125,13 @@
     <Compile Include="Claims\ClaimInfo.Designer.cs">
       <DependentUpon>ClaimInfo.cs</DependentUpon>
     </Compile>
+    <Compile Include="Claims\ClaimNotification.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Claims\ClaimNotification.Designer.cs">
+      <DependentUpon>ClaimNotification.cs</DependentUpon>
+    </Compile>
+    <Compile Include="clsFormat.cs" />
     <Compile Include="clsGeneralUser.cs" />
     <Compile Include="Items\AddItem.cs">
       <SubType>Form</SubType>
@@ -126,17 +157,47 @@
     <Compile Include="Items\ItemInfo.Designer.cs">
       <DependentUpon>ItemInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="List LoginScreen\LoginScreen.cs">
+    <Compile Include="Items\List Depositor\DeliveryOfClaims.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="List LoginScreen\LoginScreen.Designer.cs">
-      <DependentUpon>LoginScreen.cs</DependentUpon>
+    <Compile Include="Items\List Depositor\DeliveryOfClaims.Designer.cs">
+      <DependentUpon>DeliveryOfClaims.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Items\List Depositor\ListDepositor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Items\List Depositor\ListDepositor.Designer.cs">
+      <DependentUpon>ListDepositor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Items\List Waiting for Deposit\DepositConfirmatio.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Items\List Waiting for Deposit\DepositConfirmatio.Designer.cs">
+      <DependentUpon>DepositConfirmatio.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Items\List Waiting for Deposit\ListWaiting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Items\List Waiting for Deposit\ListWaiting.Designer.cs">
+      <DependentUpon>ListWaiting.cs</DependentUpon>
     </Compile>
     <Compile Include="Items\ListItems.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Items\ListItems.Designer.cs">
       <DependentUpon>ListItems.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LoginScreen\LoginScreen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LoginScreen\LoginScreen.Designer.cs">
+      <DependentUpon>LoginScreen.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Items\LostItems.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Items\LostItems.Designer.cs">
+      <DependentUpon>LostItems.cs</DependentUpon>
     </Compile>
     <Compile Include="Main.cs">
       <SubType>Form</SubType>
@@ -157,17 +218,44 @@
     <Compile Include="Users\AddNewUpdateUser.Designer.cs">
       <DependentUpon>AddNewUpdateUser.cs</DependentUpon>
     </Compile>
+    <Compile Include="Users\ChangePassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Users\ChangePassword.Designer.cs">
+      <DependentUpon>ChangePassword.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Users\ctrlUserCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Users\ctrlUserCard.Designer.cs">
+      <DependentUpon>ctrlUserCard.cs</DependentUpon>
+    </Compile>
     <Compile Include="Users\UserInfo.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Users\UserInfo.Designer.cs">
       <DependentUpon>UserInfo.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Admin\AddAdmin.resx">
+      <DependentUpon>AddAdmin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\AdminInfo.resx">
+      <DependentUpon>AdminInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\ListAdmin.resx">
+      <DependentUpon>ListAdmin.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Claims\AddClaim.resx">
       <DependentUpon>AddClaim.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Claims\ClaimConfirmation.resx">
+      <DependentUpon>ClaimConfirmation.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Claims\ClaimInfo.resx">
       <DependentUpon>ClaimInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Claims\ClaimNotification.resx">
+      <DependentUpon>ClaimNotification.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Items\AddItem.resx">
       <DependentUpon>AddItem.cs</DependentUpon>
@@ -181,11 +269,26 @@
     <EmbeddedResource Include="Items\ItemInfo.resx">
       <DependentUpon>ItemInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="List LoginScreen\LoginScreen.resx">
-      <DependentUpon>LoginScreen.cs</DependentUpon>
+    <EmbeddedResource Include="Items\List Depositor\DeliveryOfClaims.resx">
+      <DependentUpon>DeliveryOfClaims.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Items\List Depositor\ListDepositor.resx">
+      <DependentUpon>ListDepositor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Items\List Waiting for Deposit\DepositConfirmatio.resx">
+      <DependentUpon>DepositConfirmatio.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Items\List Waiting for Deposit\ListWaiting.resx">
+      <DependentUpon>ListWaiting.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Items\ListItems.resx">
       <DependentUpon>ListItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LoginScreen\LoginScreen.resx">
+      <DependentUpon>LoginScreen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Items\LostItems.resx">
+      <DependentUpon>LostItems.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Main.resx">
       <DependentUpon>Main.cs</DependentUpon>
@@ -197,6 +300,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Users\AddNewUpdateUser.resx">
       <DependentUpon>AddNewUpdateUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Users\ChangePassword.resx">
+      <DependentUpon>ChangePassword.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Users\ctrlUserCard.resx">
+      <DependentUpon>ctrlUserCard.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Users\UserInfo.resx">
       <DependentUpon>UserInfo.cs</DependentUpon>
@@ -290,6 +399,45 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\ImageYouPost.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\20260824_070909.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\20260824_161616.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\account_settings 64.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\20260825_052746.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Notes 32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Number 321.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Country 32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Address 321.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Number 322.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\PersonDetails 32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Password 321.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\sign_out 32 -2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Add Person 72.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

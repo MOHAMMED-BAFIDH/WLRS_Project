@@ -108,7 +108,7 @@ namespace DataAccess_WLRS
                         {
                             if (Reader.Read())
                             {
-                                entity.UserID = int.Parse( Reader["UserID"].ToString());
+                                entity.UserID = (int)Reader["UserID"];
                                 
                                 entity.FirstName = Reader["FirstName"].ToString();
                                 entity.SecondName = Reader["SecondName"].ToString();
@@ -116,14 +116,21 @@ namespace DataAccess_WLRS
                                 entity.LastName = Reader["LastName"].ToString();
                                 entity.Phone = Reader["Phone"].ToString();
                                 entity.AreaName = Reader["AreaName"].ToString();
+                                entity.UserRole = (int)Reader["UserRole"];
                                 entity.Password = Reader["Password"].ToString();
-                                entity.CreatedAt = DateTime.Parse(Reader["CreatedAt"].ToString());
-                                entity.LocationID = int.Parse(Reader["LocationID"].ToString());
+                                entity.CreatedAt = (DateTime)Reader["CreatedAt"];
+                                entity.LocationID = (int)Reader["LocationID"];
+                               
 
                                 if (Reader["Email"] != null && Reader["Email"] != DBNull.Value)
                                     entity.Email = Reader["Email"].ToString();
                                 else
                                     entity.Email = null;
+
+                                if (Reader["HubID"] != null && Reader["HubID"] != DBNull.Value)
+                                    entity.HubID = (int)Reader["HubID"];
+                                else
+                                    entity.HubID = null;
                             }
                         }
                     }
@@ -160,7 +167,7 @@ namespace DataAccess_WLRS
                         {
                             if (Reader.Read())
                             {
-                                entity.UserID = int.Parse(Reader["UserID"].ToString());
+                                entity.UserID = (int)Reader["UserID"];
 
                                 entity.FirstName = Reader["FirstName"].ToString();
                                 entity.SecondName = Reader["SecondName"].ToString();
@@ -168,14 +175,20 @@ namespace DataAccess_WLRS
                                 entity.LastName = Reader["LastName"].ToString();
                                 entity.Phone = Reader["Phone"].ToString();
                                 entity.AreaName = Reader["AreaName"].ToString();
+                                entity.UserRole = (int)Reader["UserRole"];
                                 entity.Password = Reader["Password"].ToString();
-                                entity.CreatedAt = DateTime.Parse(Reader["CreatedAt"].ToString());
-                                entity.LocationID = int.Parse(Reader["LocationID"].ToString());
+                                entity.CreatedAt = (DateTime)Reader["CreatedAt"];
+                                entity.LocationID = (int)Reader["LocationID"];
 
                                 if (Reader["Email"] != null && Reader["Email"] != DBNull.Value)
                                     entity.Email = Reader["Email"].ToString();
                                 else
                                     entity.Email = null;
+
+                                if (Reader["HubID"] != null && Reader["HubID"] != DBNull.Value)
+                                    entity.HubID = (int)Reader["HubID"];
+                                else
+                                    entity.HubID = null;
                             }
                         }
                     }
@@ -191,7 +204,7 @@ namespace DataAccess_WLRS
 
         public bool IsExist(int ID)
         {
-            return false;
+            throw new NotImplementedException();
         }
 
         public bool CheckEmailIsExist(string Email)
@@ -339,7 +352,36 @@ namespace DataAccess_WLRS
         }
 
        public bool Delete(int ID)
-        {  return false;}
+        { throw new NotImplementedException(); }
+
+       public bool ChangePassword(int UserID, string Password)
+        {
+            bool Saccessfully = false;
+
+            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            {
+                string Query = @"Update Users
+                                 Set Password = @Password
+                                 Where UserID = @UserID";
+
+                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                {
+
+                    Command.Parameters.AddWithValue("@UserID", UserID);
+                    Command.Parameters.AddWithValue("@Password", Password);
+                    Connection.Open();
+
+                    object Result = Command.ExecuteNonQuery();
+
+                    if (Result != null && Result != DBNull.Value)
+                    {
+                        Saccessfully = true;
+                    }
+                }
+            }
+
+            return Saccessfully;
+        }
 
     }
 }

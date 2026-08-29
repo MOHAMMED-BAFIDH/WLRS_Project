@@ -9,6 +9,6 @@ namespace WLRS_Project
 {
     public class clsGeneralUser
     {
-        public static clsUsersEntities Users;
+        public static clsUsersEntities CurrentUser;
     }
 }

@@ -46,10 +46,12 @@
     <Compile Include="Interface\IItemsRepository.cs" />
     <Compile Include="Interface\ILocationRepository.cs" />
     <Compile Include="Interface\ICategoriesRepository.cs" />
+    <Compile Include="Interface\ITrustedHubs.cs" />
     <Compile Include="Repositories\clsCategories_DAL.cs" />
     <Compile Include="Repositories\clsClaim_DAL.cs" />
     <Compile Include="Repositories\clsItems_DAL.cs" />
     <Compile Include="Repositories\clsLocation_DAL.cs" />
+    <Compile Include="Repositories\clsTrustedHubs_DAL.cs" />
     <Compile Include="Repositories\clsUsers_DAL.cs" />
     <Compile Include="Interface\IGenericRepository.cs" />
     <Compile Include="Interface\IUsersRepository.cs" />

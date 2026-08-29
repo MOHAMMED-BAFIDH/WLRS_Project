@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Business_WLRS;
+using Entities_WLRS;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -21,9 +23,62 @@ namespace WLRS_Project.Claims
             _ClaimID = ClaimID;
         }
 
+        private void LoadDataClaim()
+        {
+            clsClaim_BLL Claim = new clsClaim_BLL();
+
+            clsClaimsEntities ClaimEntites = Claim.FindClaim(_ClaimID);
+
+            lblLostUserName.Text = ClaimEntites.OwnerUsersEntities.FullName;
+
+            clsTrustedHubs_BLL TrustedHubs = new clsTrustedHubs_BLL();
+
+            lblHubName.Text = TrustedHubs.GetHubNameByHubID( (int)ClaimEntites.ItemsEntities.HubID);
+
+            lblClaimID.Text = ClaimEntites.ClaimID.ToString();
+            txtClaimerDetails.Text = ClaimEntites.ClaimerDetails;
+            lblStatus.Text = ClaimEntites.StatusText;
+            lblDate.Text = clsFormat.DateFormat(ClaimEntites.Date);
+            
+            if(ClaimEntites.Status == enClaimStatus.Acceptable || clsGeneralUser.CurrentUser.UserID == ClaimEntites.FinderUserID)
+            {
+                if(ClaimEntites.Status != enClaimStatus.Unacceptable)
+                {
+                    PlCodeNumber.Visible = true;
+                    lblCodeNumber.Text = ClaimEntites.ClaimCode;
+                }               
+            }
+            else
+                PlCodeNumber.Visible = false;
+        }
+
         private void ClaimInfo_Load(object sender, EventArgs e)
         {
-            lblClaimID.Text = _ClaimID.ToString();
+            LoadDataClaim();
+        }
+
+        private void btnCloes_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private async void pbCopy_Click(object sender, EventArgs e)
+        {
+            if (lblCodeNumber.Text != "[???]" || lblCodeNumber.Text != "")
+                Clipboard.SetText(lblCodeNumber.Text.Trim());
+
+            pbCopy.Size = new Size(
+               pbCopy.Width - 4,
+               pbCopy.Height - 4
+
+               );
+
+            await Task.Delay(100);
+
+            pbCopy.Size = new Size(
+                     pbCopy.Width + 4,
+                     pbCopy.Height + 4
+                     );
         }
     }
 }

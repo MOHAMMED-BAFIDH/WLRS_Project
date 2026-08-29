@@ -6,6 +6,7 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -23,9 +24,36 @@ namespace DataAccess_WLRS.Repositories
             throw new NotImplementedException();
         }
 
-        public clsCategoriesEntities Find(int ID)
+        public clsCategoriesEntities Find(int CategoryID)
         {
-            throw new NotImplementedException();
+            clsCategoriesEntities CategoryEntities = new clsCategoriesEntities();
+
+            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            {
+
+                string Query = @"Select * From Categories Where CategoryID = @CategoryID";
+
+                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                {
+
+                    Command.Parameters.AddWithValue("@CategoryID", CategoryID);
+
+                    Connection.Open();
+
+                    using (SqlDataReader Reader = Command.ExecuteReader())
+                    {
+                        if (Reader.Read())
+                        {
+                            CategoryEntities.CategoryID = CategoryID;
+                            CategoryEntities.CategoryName = Reader["CategoryName"].ToString();
+                            CategoryEntities.Description = Reader["Description"].ToString();
+                        }
+                        else
+                            CategoryEntities = null;
+                    }
+                }
+            }
+            return CategoryEntities;
         }
 
         public DataTable GetAll()

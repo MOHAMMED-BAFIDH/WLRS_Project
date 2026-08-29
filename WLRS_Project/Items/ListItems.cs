@@ -8,173 +8,47 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using WLRS_Project.Items;
-using WLRS_Project.Items.Controls;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar;
+using WLRS_Project.Items.List_Depositor;
+using WLRS_Project.Items.List_Waiting_for_Deposit;
 
-namespace WLRS_Project
+namespace WLRS_Project.Items
 {
     public partial class ListItems : Form
     {
-        public ListItems()
+        private int _HubID;
+        public ListItems(int HubID)
         {
             InitializeComponent();
+
+            _HubID = HubID;
         }
 
-        clsItems_BLL _Items = new clsItems_BLL();
-        DataTable _dtItem;
-        private int _ItemType = -1;
-
-        private int _CategoryID = 0;
-
-        private short _PageFrom = 1;
-        private double _TotalItmes = 0;
-
-
-        private void LoadAllCategoryName()
+        private void txtClaimCode_KeyPress(object sender, KeyPressEventArgs e)
         {
-            clsCategories_BLL Category = new clsCategories_BLL();
-
-            DataTable AllCategoryName = Category.GatAllCategoryName();
-
-            foreach (DataRow row in AllCategoryName.Rows)
+            if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
             {
-                cbCategory.Items.Add(row["CategoryName"].ToString());
+                e.Handled = true;
             }
         }
 
-        private void RenderItem(DataView dv)
+
+        private void plWaiting_Click(object sender, EventArgs e)
         {
-            try
-            {
-                while (flpItem.Controls.Count > 0)
-                {
-                    Control ctrl = flpItem.Controls[0];
-                    flpItem.Controls.Remove(ctrl);
-                    ctrl.Dispose();
-                }
+            Form frm = new ListWaiting(_HubID);
 
-
-                foreach (DataRowView drv in dv)
-                {
-                    ctrlLostItem Itemcard = new ctrlLostItem();
-
-                    Itemcard.LoadItemData(drv.Row);
-
-                    flpItem.Controls.Add(Itemcard);
-
-                }
-            }
-            finally
-            {
-                flpItem.ResumeLayout();
-            }
-
-        }
-        private void LoadDataItems(int PageNumber)
-        {
-           _dtItem =  _Items.GetItems(PageNumber);
-
-            if (_dtItem == null || _dtItem.Rows.Count == 0)
-            {
-                MessageBox.Show("!!لا توجد اي عناصر", "لا يوجد");
-
-                return;
-            }
-
-            RenderItem(_dtItem.DefaultView);
+            frm.ShowDialog();
         }
 
-        private void TotalPages()
+        private void plDeoosit_Click(object sender, EventArgs e)
         {
-            _TotalItmes =  _Items.GetTotalItems();
+            Form frm = new ListDepositor(_HubID);
 
-            lblPageTo.Text = Math.Ceiling(_TotalItmes / 10).ToString();
+            frm.ShowDialog();
         }
 
         private void ListItems_Load(object sender, EventArgs e)
         {
-            LoadAllCategoryName();
-            LoadDataItems(1);
-            TotalPages();
-        }
-        
-        private void FilterItems()
-        {
-            if(_dtItem == null) {  return; }
 
-            List<string> Conditions = new List<string>();
-
-            if(cbSearch.Text == "المفقود")
-            {
-                //_dtItem.DefaultView.RowFilter = string.Format($"ItemType = 0");
-                Conditions.Add("ItemType = 0");
-            }
-            else if(cbSearch.Text != "الكل")
-            {
-                //_dtItem.DefaultView.RowFilter = string.Format($"ItemType = 1");
-                Conditions.Add("ItemType = 1");
-            }
-
-            if(cbCategory.Text != "الكل")
-            {
-                clsCategories_BLL Categories = new clsCategories_BLL();
-
-                int? CategoryID = Categories.GetCategoryIDByCategoryName(cbCategory.Text);
-
-                if (CategoryID.HasValue)
-                    Conditions.Add($"CategoryID = {CategoryID.Value}");
-            }
-
-            if (Conditions.Count > 0)
-                _dtItem.DefaultView.RowFilter = string.Join("AND ", Conditions);
-            else
-                _dtItem.DefaultView.RowFilter = "";
-
-
-            RenderItem(_dtItem.DefaultView);
-        }
-
-        private void cbSearch_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            FilterItems();           
-        }
-
-        private void cbCategory_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-            FilterItems();
-        }
-
-        private void ListItems_Shown(object sender, EventArgs e)
-        {
-            cbCategory.SelectedIndex = 0;
-            cbSearch.SelectedIndex = 0;
-        }
-
-        private void btnNext_Click(object sender, EventArgs e)
-        {
-            _PageFrom++;
-
-            btnBack.Enabled = (_PageFrom > 1);
-           
-            LoadDataItems(_PageFrom);
-            FilterItems();
-
-            btnNext.Enabled = !(_PageFrom == 3);
-            lblPageFrom.Text = _PageFrom.ToString();
-        }
-
-        private void btnBack_Click(object sender, EventArgs e)
-        {
-            _PageFrom--;
-
-            btnBack.Enabled = (_PageFrom > 1);
-            btnNext.Enabled = !(_PageFrom == _TotalItmes);
-            LoadDataItems(_PageFrom);
-            FilterItems();
-
-            lblPageFrom.Text = _PageFrom.ToString();
         }
     }
 }

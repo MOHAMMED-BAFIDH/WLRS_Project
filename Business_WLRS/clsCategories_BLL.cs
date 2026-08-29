@@ -1,5 +1,6 @@
 ﻿using DataAccess_WLRS.Interface;
 using DataAccess_WLRS.Repositories;
+using Entities_WLRS;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -28,6 +29,11 @@ namespace Business_WLRS
         public DataTable GatAllCategoryName()
         {
            return  _CategoryRepository.GetAll();
+        }
+
+        public clsCategoriesEntities FindCategory(int CategoryID)
+        {
+            return _CategoryRepository.Find(CategoryID);
         }
 
         public int? GetCategoryIDByCategoryName(string CategoryName)

@@ -14,13 +14,14 @@ using System.Windows.Forms;
 using WLRS_Project.Properties;
 using WLRS_Project.Users;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar;
+using static WLRS_Project.Users.AddNewUpdateUser;
 
 namespace WLRS_Project.List_Users
 {
     public partial class LoginScreen : Form
     {       
 
-[DllImport("user32.dll")]
+    [DllImport("user32.dll")]
     public static extern bool ReleaseCapture();
 
     [DllImport("user32.dll")]
@@ -54,43 +55,6 @@ namespace WLRS_Project.List_Users
             InitializeComponent();
         }
 
-        /* private void GetAllUsers()
-         {
-            clsUsers_BLL Users = new clsUsers_BLL();
-
-             _dtAllUsers = Users.GetAllUsers();
-
-             dgvUsers.DataSource = _dtAllUsers;
-
-             if (dgvUsers.Rows.Count > 0)
-             {
-                 dgvUsers.EnableHeadersVisualStyles = false;
-
-                 dgvUsers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
-                 dgvUsers.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
-
-                 dgvUsers.ColumnHeadersHeight = 45;
-                 dgvUsers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-
-                 dgvUsers.RowTemplate.Height = 40;
-
-                 dgvUsers.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-                 dgvUsers.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-
-                 dgvUsers.DefaultCellStyle.Font = new Font("Cairo", 10, FontStyle.Regular);
-                 dgvUsers.ColumnHeadersDefaultCellStyle.Font = new Font("Cairo", 10, FontStyle.Bold);
-
-                 dgvUsers.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(15, 76, 129);
-                 dgvUsers.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-
-                 dgvUsers.DefaultCellStyle.SelectionBackColor = Color.RoyalBlue;
-                 dgvUsers.DefaultCellStyle.SelectionForeColor = Color.White;
-
-                 dgvUsers.GridColor = Color.Gainsboro;
-             }
-
-         }*/
-
         private void btnCloes_Click(object sender, EventArgs e)
         {
             Environment.Exit(0);
@@ -102,9 +66,10 @@ namespace WLRS_Project.List_Users
 
             clsUsers_BLL User = new clsUsers_BLL();
 
-            clsGeneralUser.Users = User.IsExistUserByEmailOrPhoneAndPassword(txtEmailOrPhone.Text.Trim(), txtPassword.Text.Trim());
+            clsGeneralUser.CurrentUser = User.IsExistUserByEmailOrPhoneAndPassword(txtEmailOrPhone.Text.Trim(), txtPassword.Text.Trim());
+            
 
-            if (clsGeneralUser.Users.UserID > 0)
+            if (clsGeneralUser.CurrentUser.UserID > 0) 
             { 
                 Form frm = new Main();
 
@@ -127,13 +92,15 @@ namespace WLRS_Project.List_Users
 
                 txtEmailOrPhone.MaxLength = 12;
 
-               // txtEmailOrPhone.IconRight = Resources.Phone_32;
+                txtEmailOrPhone.IconRight = Resources.Phone_32;
             }
             else
             {
+                txtEmailOrPhone.MaxLength = 150;
+
                 LinklblLoginBy.Text = "الدخول برقم الهاتف";
                 lblLoginEmailOrPhone.Text = "البريد الاكتروني";
-                //txtEmailOrPhone.IconRight = Resources.Email_32;
+                txtEmailOrPhone.IconRight = Resources.Email_32;
             }
         }
 
@@ -186,9 +153,27 @@ namespace WLRS_Project.List_Users
 
         private void LinklblAddUser_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-           Form frm = new AddNewUpdateUser();
+            AddNewUpdateUser frm = new AddNewUpdateUser();
+
+            frm.OnUserInfoLogin += DataBackUserInfoLogin;
 
             frm.ShowDialog();
+        }
+
+        private void DataBackUserInfoLogin(object sender , UserInfoLoginEventArgs e)
+        {
+            if(e.Email != null && e.Email != "")
+            {
+                txtEmailOrPhone.Text = e.Email;
+            }
+            else
+            {
+                LinklblLoginBy.Text = "الدخول برقم الهاتف";
+                LinklblLoginBy_LinkClicked(null, null);
+                txtEmailOrPhone.Text = e.Phone;
+            }
+
+            txtPassword.Text = e.Password;
         }
 
         private void LoginScreen_Shown(object sender, EventArgs e)

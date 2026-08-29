@@ -15,6 +15,7 @@ namespace DataAccess_WLRS.Interface
         bool CheckEmailIsExist(string Email);
         bool CheckPhoneIsExist(string Phone);
 
+        bool ChangePassword(int UserID,string Password);
 
     }
 }

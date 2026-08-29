@@ -18,6 +18,25 @@ namespace WLRS_Project.Users
 
         private enMode Mode = enMode.AddNew;
 
+        public class UserInfoLoginEventArgs : EventArgs
+        {
+            public string Email { get;}
+            public string Phone { get;}
+            public string Password { get;}
+
+            public UserInfoLoginEventArgs(string Email,string Phone,string Password)
+            {
+                this.Email = Email;
+                this.Phone = Phone;
+                this.Password = Password;
+            }
+        }
+
+        public delegate void de_UserInfoLogin(object sender,UserInfoLoginEventArgs e);
+
+        public event de_UserInfoLogin OnUserInfoLogin;
+
+
         private clsUsersEntities _UserEntity = new clsUsersEntities();
 
         private clsUsers_BLL _User = new clsUsers_BLL();
@@ -124,6 +143,11 @@ namespace WLRS_Project.Users
 
                     MessageBox.Show("تمت أضافتك بنجاح","تمت العملية بنجاح",MessageBoxButtons.OK,MessageBoxIcon.Information);
 
+                    if (OnUserInfoLogin != null)
+                    {
+                        OnUserInfoLogin?.Invoke(this, new UserInfoLoginEventArgs( _UserEntity.Email, _UserEntity.Phone,txtPassword.Text.Trim()));
+                    }
+
                     return;
                 }
                 else
@@ -157,7 +181,7 @@ namespace WLRS_Project.Users
 
         private void txtFirstName_Validating(object sender, CancelEventArgs e)
         {
-            if(txtFirstName.Text == "")
+            if(string.IsNullOrWhiteSpace( txtFirstName.Text))
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtFirstName, "هذا الحقل مطلوب ولا يمكن تركه فارغ");
@@ -171,7 +195,7 @@ namespace WLRS_Project.Users
 
         private void txtSecondName_Validating(object sender, CancelEventArgs e)
         {
-            if (txtSecondName.Text == "")
+            if (string.IsNullOrWhiteSpace(txtSecondName.Text ))
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtSecondName, "هذا الحقل مطلوب ولا يمكن تركه فارغ");
@@ -185,7 +209,7 @@ namespace WLRS_Project.Users
 
         private void txtThirdName_Validating(object sender, CancelEventArgs e)
         {
-            if (txtThirdName.Text == "")
+            if (string.IsNullOrWhiteSpace(txtThirdName.Text ))
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtThirdName, "هذا الحقل مطلوب ولا يمكن تركه فارغ");
@@ -199,7 +223,7 @@ namespace WLRS_Project.Users
 
         private void txtLastName_Validating(object sender, CancelEventArgs e)
         {
-            if (txtLastName.Text == "")
+            if (string.IsNullOrWhiteSpace(txtLastName.Text ))
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtLastName, "هذا الحقل مطلوب ولا يمكن تركه فارغ");
@@ -213,12 +237,12 @@ namespace WLRS_Project.Users
 
         private void txtPhone_Validating(object sender, CancelEventArgs e)
         {
-            if (txtPhone.Text == "")
+            if (string.IsNullOrWhiteSpace(txtPhone.Text ))
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtPhone, "هذا الحقل مطلوب ولا يمكن تركه فارغ");
             }
-            else if(_User.CheckPhoneIsExist(txtPhone.Text))
+            else if(_User.CheckPhoneIsExist(txtPhone.Text)&& Mode == enMode.AddNew)
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtPhone, "رقم الهاتف مسجل من قبل لا يمكنك التسجيل به");
@@ -232,14 +256,14 @@ namespace WLRS_Project.Users
 
         private void txtEmail_Validating(object sender, CancelEventArgs e)
         {
-            if(txtEmail.Text == "") { return; }
+            if(string.IsNullOrWhiteSpace(txtEmail.Text )) { return; }
 
             if (!clsValidation.ValidateEmail(txtEmail.Text.Trim()))
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtEmail, "<@gmail.com> ,صيغة البريد الاكتروني غير صحيحة");
             }
-            else if (_User.CheckEmailIsExist(txtEmail.Text))
+            else if (_User.CheckEmailIsExist(txtEmail.Text) && Mode == enMode.AddNew)
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtEmail, "هذا البريد مسجل من قبل لا يمكنك التسجيل عبره");
@@ -253,7 +277,7 @@ namespace WLRS_Project.Users
 
         private void txtAreaName_Validating(object sender, CancelEventArgs e)
         {
-            if (txtAreaName.Text == "")
+            if (string.IsNullOrWhiteSpace(txtAreaName.Text))
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtAreaName, "هذا الحقل مطلوب ولا يمكن تركه فارغ");
@@ -267,7 +291,7 @@ namespace WLRS_Project.Users
 
         private void txtPassword_Validating(object sender, CancelEventArgs e)
         {
-            if (txtPassword.Text == "")
+            if (string.IsNullOrWhiteSpace(txtPassword.Text))
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtPhone, "هذا الحقل مطلوب ولا يمكن تركه فارغ");
@@ -281,7 +305,7 @@ namespace WLRS_Project.Users
 
         private void txtPasswordConfirmation_Validating(object sender, CancelEventArgs e)
         {
-            if (txtPasswordConfirmation.Text == "")
+            if (string.IsNullOrWhiteSpace(txtPasswordConfirmation.Text))
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtPasswordConfirmation, "هذا الحقل مطلوب ولا يمكن تركه فارغ");

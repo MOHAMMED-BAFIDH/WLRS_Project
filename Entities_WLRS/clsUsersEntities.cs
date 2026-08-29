@@ -21,8 +21,18 @@ namespace Entities_WLRS
        public string Phone { get; set; }
        public string Email { get; set; }
        public string AreaName { get; set; }
+       public int UserRole {  get; set; }        
        public string Password { get; set; }
        public DateTime CreatedAt { get; set; }
         public int? LocationID { get; set; }
+        public int? HubID { get; set; }
+
+        public clsLocationEntities LocationsEntities { get; set; }
+        public clsTrustedHubsEntities HubsEntities { get; set; }
+
+        public string FullName
+        {
+            get { return FirstName + " " + SecondName + " " + ThirdName + " " + LastName; }
+        }
     }
 }

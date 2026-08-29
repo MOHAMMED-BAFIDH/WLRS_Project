@@ -16,9 +16,7 @@ namespace DataAccess_WLRS.Repositories
 
         public DataTable GetAll()
         {
-            DataTable dt = new DataTable();
-
-            return dt;
+           throw new NotImplementedException();
         }
 
       public DataTable GetAllDistrict()
@@ -116,18 +114,41 @@ namespace DataAccess_WLRS.Repositories
             return LocationName;
         }
 
-        public clsLocationEntities Find(int ID)
+        public clsLocationEntities Find(int LocationID)
         {
-            clsLocationEntities e = new clsLocationEntities();
+            clsLocationEntities CategoryEntities = new clsLocationEntities();
 
-            return e;
+            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            {
+                string Query = @"Select * From Locations Where LocationID = @LocationID";
+
+                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                {
+
+                    Command.Parameters.AddWithValue("@LocationID", LocationID);
+
+                    Connection.Open();
+
+                    using (SqlDataReader Reader = Command.ExecuteReader())
+                    {
+                        if (Reader.Read())
+                        {
+                            CategoryEntities.LocationID = LocationID;
+                            CategoryEntities.District = Reader["District"].ToString();
+                        }
+                        else
+                            CategoryEntities = null;
+                    }
+                }
+            }
+            return CategoryEntities;
         }
        public bool IsExist(int ID)
         {
             return false;
         }
 
-        public bool Add(clsLocationEntities entity)
+        public bool Add( clsLocationEntities entity)
         {
             return false;
         }

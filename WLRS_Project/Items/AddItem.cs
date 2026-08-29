@@ -20,7 +20,7 @@ namespace WLRS_Project.Items
 
         clsItemsEntities _ItemsEntities = new clsItemsEntities();
 
-        private short _ItemType = 1;
+        private short _ItemType = 0;
 
         private enum enMode { AddNew = 1, Update = 2 }
 
@@ -42,41 +42,22 @@ namespace WLRS_Project.Items
             _ItemID = ItemID;
         }
 
-        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
-        {
-            if (keyData == Keys.Enter && !(ActiveControl is Button))
-            {
-                this.SelectNextControl(ActiveControl, true, true, true, true);
-                return true;
-            }
-
-            return base.ProcessCmdKey(ref msg, keyData);
-        }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void btnPost_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())
             { return; }
 
-            _ItemsEntities.UserID = clsGeneralUser.Users.UserID;
-            _ItemsEntities.ItemType = _ItemType;
+            _ItemsEntities.UserID = clsGeneralUser.CurrentUser.UserID;
+            _ItemsEntities.ItemType = (enItemType)_ItemType;
             _ItemsEntities.Title = txtPostTitle.Text;
             _ItemsEntities.GeneralDescription = txtGeneralDescription.Text;
             _ItemsEntities.IncidentDate = DTPIncidenDate.Value;
 
             clsLocation_BLL Location = new clsLocation_BLL();
-            _ItemsEntities.LocationID = int.Parse(Location.GetLocationIDByLocationName(cbDistrict.Text).ToString());
+            _ItemsEntities.LocationID =  (int)Location.GetLocationIDByLocationName(cbDistrict.Text);
 
             clsCategories_BLL Category = new clsCategories_BLL();
             _ItemsEntities.CategoryID = Category.GetCategoryIDByCategoryName(cbCategory.Text);
-
-            _ItemsEntities.ImagePath = null;
-            // _ItemsEntities.ImagePath =
              
             if(Mode == enMode.AddNew)
                 _ItemsEntities.Mode = global::enMode.AddNew;
@@ -85,14 +66,18 @@ namespace WLRS_Project.Items
 
             if (Mode == enMode.AddNew)
             {
+               
                 if(_Itemis.SaveItem(_ItemsEntities))
                 {
+
                     Mode = enMode.Update;
                     this.Text = "تعديل على البلاغ";
                     lblTitle.Text = "تعديل على البلاغ";
+                    btnPost.Text = "تعديل البلاغ";
 
                     MessageBox.Show("تم رفع البلاغ", "تمت العملية بنجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
+                    DTPIncidenDate.Enabled = false;
                     return;
                 }
                 else
@@ -100,15 +85,16 @@ namespace WLRS_Project.Items
             }
             else if (Mode == enMode.Update)
             {
-                if (_Itemis.SaveItem(_ItemsEntities))
+                if (_Itemis.SaveItem( _ItemsEntities))
                 {
+                    DTPIncidenDate.Enabled = false;
+
                     MessageBox.Show("تمت التعديل بنجاح", "تمت العملية بنجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
                 else
                     MessageBox.Show("حدث خطأ عند التعديل", "حدث خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
         }
 
         private void LoadAllDistrict()
@@ -141,15 +127,14 @@ namespace WLRS_Project.Items
 
         private void LoadDataItem()
         {
-            _ItemsEntities = _Itemis.FindItem(int.Parse(_ItemID.ToString()));
+            _ItemsEntities = _Itemis.FindItem((int)_ItemID);
 
-            //_ItemsEntities = _Itemis.FindItem(2);
 
             txtPostTitle.Text= _ItemsEntities.Title;
             txtGeneralDescription.Text = _ItemsEntities.GeneralDescription;
             DTPIncidenDate.Value = _ItemsEntities.IncidentDate.Value;
 
-            if(_ItemsEntities.ItemType == 0)
+            if(_ItemsEntities.ItemType == enItemType.Lost)
             {
                 rbtnMissing.Checked = true;
             }
@@ -160,13 +145,11 @@ namespace WLRS_Project.Items
 
             txtPostTitle.Text = _ItemsEntities.Title;
             txtPostTitle.Text = _ItemsEntities.Title;
+            cbDistrict.Text = _ItemsEntities.LocationEntities.District;
 
-            clsLocation_BLL Location = new clsLocation_BLL();
-            cbDistrict.Text = Location.GetLocationNameByLocationID(int.Parse(_ItemsEntities.LocationID.ToString()));
-
-            clsCategories_BLL Category = new clsCategories_BLL();
-            cbCategory.Text = Category.GetCategoryNameByCategoryID(int.Parse(_ItemsEntities.CategoryID.ToString()));
-
+            cbCategory.Text = _ItemsEntities.CategoriesEntities.CategoryName;
+        
+            DTPIncidenDate.Enabled = false;
         }
 
         private void AddItem_Load(object sender, EventArgs e)
@@ -198,7 +181,7 @@ namespace WLRS_Project.Items
 
         private void txtPostTitle_Validating(object sender, CancelEventArgs e)
         {
-            if (txtPostTitle.Text == "")
+            if (string.IsNullOrWhiteSpace(txtPostTitle.Text))
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtPostTitle, "هذا الحقل مطلوب ولا يمكن تركه فارغ");
@@ -212,7 +195,7 @@ namespace WLRS_Project.Items
 
         private void txtGeneralDescription_Validating(object sender, CancelEventArgs e)
         {
-            if (txtGeneralDescription.Text == "")
+            if (string.IsNullOrWhiteSpace( txtGeneralDescription.Text))
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtGeneralDescription, "هذا الحقل مطلوب ولا يمكن تركه فارغ");
@@ -222,6 +205,11 @@ namespace WLRS_Project.Items
                 e.Cancel = false;
                 errorProvider1.SetError(txtGeneralDescription, "");
             }
+        }
+
+        private void btnCloes_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

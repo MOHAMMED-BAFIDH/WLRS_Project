@@ -45,6 +45,7 @@
     <Compile Include="clsClaimsEntities.cs" />
     <Compile Include="clsItemsEntities.cs" />
     <Compile Include="clsLocationEntities.cs" />
+    <Compile Include="clsTrustedHubsEntities.cs" />
     <Compile Include="clsUsersEntities.cs" />
     <Compile Include="clsValidation.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

@@ -7,17 +7,29 @@ using System.Threading.Tasks;
 
 namespace Entities_WLRS
 {
+    public enum enClaimStatus
+    {
+        None =0,
+        Hanging = 1,
+        Acceptable = 2,
+        Unacceptable = 3
+    }
     public class clsClaimsEntities
     {
         public enMode Mode { get; set; }
-
+        public enClaimStatus Status { get; set; }
         public int ClaimID { get; set; }
         public string ClaimerDetails {  get; set; }
         public string ClaimCode { get; set; }
-        public short Status { get; set; }
+       // public int Status { get; set; }
         public DateTime Date {  get; set; }
-        public int UserID { get; set; }
+        public int OwnerUserID { get; set; }
+        public int? FinderUserID { get; set; }
         public int ItemID { get; set; }
+
+        public clsUsersEntities OwnerUsersEntities {  get; set; }
+        public clsUsersEntities FinderUsersEntities { get; set; }
+        public clsItemsEntities ItemsEntities { get; set; }
 
         public string StatusText
         {
@@ -25,13 +37,13 @@ namespace Entities_WLRS
             {
                 switch (Status)
                 {
-                    case 0:
+                    case enClaimStatus.Hanging:
                         return "معلق";
 
-                    case 1:
+                    case enClaimStatus.Acceptable:
                         return "مقبول";
 
-                    case 2:
+                    case enClaimStatus.Unacceptable:
                         return "مرفوض";
 
                         default: return "معلق";

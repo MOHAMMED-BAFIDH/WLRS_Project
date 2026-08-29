@@ -41,17 +41,16 @@
             this.rbtnObtained = new Guna.UI2.WinForms.Guna2RadioButton();
             this.rbtnMissing = new Guna.UI2.WinForms.Guna2RadioButton();
             this.lblTitleDistrict = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label6 = new System.Windows.Forms.Label();
             this.lblTitle = new System.Windows.Forms.Label();
-            this.btnAddImage = new Guna.UI2.WinForms.Guna2Button();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.btnCloes = new Guna.UI2.WinForms.Guna2Button();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
             // 
             // txtPostTitle
             // 
+            this.txtPostTitle.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.txtPostTitle.BackColor = System.Drawing.Color.White;
             this.txtPostTitle.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(197)))), ((int)(((byte)(160)))), ((int)(((byte)(89)))));
             this.txtPostTitle.BorderRadius = 10;
@@ -66,7 +65,7 @@
             this.txtPostTitle.ForeColor = System.Drawing.Color.Black;
             this.txtPostTitle.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtPostTitle.IconRightSize = new System.Drawing.Size(29, 29);
-            this.txtPostTitle.Location = new System.Drawing.Point(246, 86);
+            this.txtPostTitle.Location = new System.Drawing.Point(329, 79);
             this.txtPostTitle.Name = "txtPostTitle";
             this.txtPostTitle.PlaceholderForeColor = System.Drawing.Color.Black;
             this.txtPostTitle.PlaceholderText = "";
@@ -78,9 +77,10 @@
             // 
             // label1
             // 
+            this.label1.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(376, 75);
+            this.label1.Location = new System.Drawing.Point(459, 68);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(74, 14);
             this.label1.TabIndex = 29;
@@ -88,9 +88,10 @@
             // 
             // label2
             // 
+            this.label2.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(240, 136);
+            this.label2.Location = new System.Drawing.Point(209, 70);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(69, 14);
             this.label2.TabIndex = 31;
@@ -98,6 +99,7 @@
             // 
             // txtGeneralDescription
             // 
+            this.txtGeneralDescription.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.txtGeneralDescription.BackColor = System.Drawing.Color.White;
             this.txtGeneralDescription.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(197)))), ((int)(((byte)(160)))), ((int)(((byte)(89)))));
             this.txtGeneralDescription.BorderRadius = 10;
@@ -112,24 +114,25 @@
             this.txtGeneralDescription.ForeColor = System.Drawing.Color.Black;
             this.txtGeneralDescription.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtGeneralDescription.IconRightSize = new System.Drawing.Size(29, 29);
-            this.txtGeneralDescription.Location = new System.Drawing.Point(117, 146);
+            this.txtGeneralDescription.Location = new System.Drawing.Point(12, 79);
             this.txtGeneralDescription.Multiline = true;
             this.txtGeneralDescription.Name = "txtGeneralDescription";
             this.txtGeneralDescription.PlaceholderForeColor = System.Drawing.Color.Black;
             this.txtGeneralDescription.PlaceholderText = "";
             this.txtGeneralDescription.SelectedText = "";
-            this.txtGeneralDescription.Size = new System.Drawing.Size(236, 72);
+            this.txtGeneralDescription.Size = new System.Drawing.Size(301, 99);
             this.txtGeneralDescription.TabIndex = 3;
             this.txtGeneralDescription.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.txtGeneralDescription.Validating += new System.ComponentModel.CancelEventHandler(this.txtGeneralDescription_Validating);
             // 
             // DTPIncidenDate
             // 
+            this.DTPIncidenDate.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.DTPIncidenDate.Checked = true;
             this.DTPIncidenDate.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(197)))), ((int)(((byte)(160)))), ((int)(((byte)(89)))));
             this.DTPIncidenDate.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.DTPIncidenDate.Format = System.Windows.Forms.DateTimePickerFormat.Long;
-            this.DTPIncidenDate.Location = new System.Drawing.Point(13, 86);
+            this.DTPIncidenDate.Location = new System.Drawing.Point(338, 141);
             this.DTPIncidenDate.MaxDate = new System.DateTime(2077, 11, 16, 23, 59, 59, 999);
             this.DTPIncidenDate.MinDate = new System.DateTime(1900, 4, 30, 0, 0, 0, 0);
             this.DTPIncidenDate.Name = "DTPIncidenDate";
@@ -139,6 +142,7 @@
             // 
             // cbDistrict
             // 
+            this.cbDistrict.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.cbDistrict.BackColor = System.Drawing.Color.Transparent;
             this.cbDistrict.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             this.cbDistrict.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
@@ -147,14 +151,15 @@
             this.cbDistrict.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cbDistrict.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
             this.cbDistrict.ItemHeight = 30;
-            this.cbDistrict.Location = new System.Drawing.Point(330, 238);
+            this.cbDistrict.Location = new System.Drawing.Point(338, 201);
             this.cbDistrict.Name = "cbDistrict";
-            this.cbDistrict.Size = new System.Drawing.Size(132, 36);
+            this.cbDistrict.Size = new System.Drawing.Size(227, 36);
             this.cbDistrict.TabIndex = 5;
             this.cbDistrict.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // cbCategory
             // 
+            this.cbCategory.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.cbCategory.BackColor = System.Drawing.Color.Transparent;
             this.cbCategory.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             this.cbCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
@@ -163,17 +168,18 @@
             this.cbCategory.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cbCategory.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
             this.cbCategory.ItemHeight = 30;
-            this.cbCategory.Location = new System.Drawing.Point(13, 238);
+            this.cbCategory.Location = new System.Drawing.Point(12, 201);
             this.cbCategory.Name = "cbCategory";
-            this.cbCategory.Size = new System.Drawing.Size(266, 36);
+            this.cbCategory.Size = new System.Drawing.Size(320, 36);
             this.cbCategory.TabIndex = 6;
             this.cbCategory.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // lblTitleIncidenDate
             // 
+            this.lblTitleIncidenDate.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.lblTitleIncidenDate.AutoSize = true;
             this.lblTitleIncidenDate.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitleIncidenDate.Location = new System.Drawing.Point(76, 65);
+            this.lblTitleIncidenDate.Location = new System.Drawing.Point(401, 120);
             this.lblTitleIncidenDate.Name = "lblTitleIncidenDate";
             this.lblTitleIncidenDate.Size = new System.Drawing.Size(80, 14);
             this.lblTitleIncidenDate.TabIndex = 36;
@@ -191,15 +197,16 @@
             this.btnPost.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(175)))), ((int)(((byte)(55)))));
             this.btnPost.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnPost.ForeColor = System.Drawing.Color.White;
-            this.btnPost.Location = new System.Drawing.Point(181, 412);
+            this.btnPost.Location = new System.Drawing.Point(129, 354);
             this.btnPost.Name = "btnPost";
-            this.btnPost.Size = new System.Drawing.Size(148, 33);
+            this.btnPost.Size = new System.Drawing.Size(159, 33);
             this.btnPost.TabIndex = 10;
             this.btnPost.Text = "نشر البلاغ";
             this.btnPost.Click += new System.EventHandler(this.btnPost_Click);
             // 
             // rbtnObtained
             // 
+            this.rbtnObtained.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.rbtnObtained.AutoSize = true;
             this.rbtnObtained.CheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.rbtnObtained.CheckedState.BorderThickness = 0;
@@ -207,7 +214,7 @@
             this.rbtnObtained.CheckedState.InnerColor = System.Drawing.Color.White;
             this.rbtnObtained.CheckedState.InnerOffset = -4;
             this.rbtnObtained.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rbtnObtained.Location = new System.Drawing.Point(118, 353);
+            this.rbtnObtained.Location = new System.Drawing.Point(148, 273);
             this.rbtnObtained.Name = "rbtnObtained";
             this.rbtnObtained.Size = new System.Drawing.Size(140, 18);
             this.rbtnObtained.TabIndex = 8;
@@ -220,6 +227,7 @@
             // 
             // rbtnMissing
             // 
+            this.rbtnMissing.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.rbtnMissing.AutoSize = true;
             this.rbtnMissing.Checked = true;
             this.rbtnMissing.CheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
@@ -228,7 +236,7 @@
             this.rbtnMissing.CheckedState.InnerColor = System.Drawing.Color.White;
             this.rbtnMissing.CheckedState.InnerOffset = -4;
             this.rbtnMissing.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rbtnMissing.Location = new System.Drawing.Point(285, 353);
+            this.rbtnMissing.Location = new System.Drawing.Point(315, 273);
             this.rbtnMissing.Name = "rbtnMissing";
             this.rbtnMissing.Size = new System.Drawing.Size(95, 18);
             this.rbtnMissing.TabIndex = 7;
@@ -243,29 +251,21 @@
             // 
             // lblTitleDistrict
             // 
+            this.lblTitleDistrict.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.lblTitleDistrict.AutoSize = true;
             this.lblTitleDistrict.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitleDistrict.Location = new System.Drawing.Point(367, 228);
+            this.lblTitleDistrict.Location = new System.Drawing.Point(470, 191);
             this.lblTitleDistrict.Name = "lblTitleDistrict";
             this.lblTitleDistrict.Size = new System.Drawing.Size(63, 14);
             this.lblTitleDistrict.TabIndex = 42;
             this.lblTitleDistrict.Text = "ضائع حول";
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Location = new System.Drawing.Point(485, 136);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(184, 192);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 32;
-            this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
-            // 
             // label6
             // 
+            this.label6.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(126, 228);
+            this.label6.Location = new System.Drawing.Point(179, 191);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(35, 14);
             this.label6.TabIndex = 43;
@@ -277,41 +277,42 @@
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Tahoma", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(175)))), ((int)(((byte)(55)))));
-            this.lblTitle.Location = new System.Drawing.Point(259, 9);
+            this.lblTitle.Location = new System.Drawing.Point(229, 9);
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(142, 29);
             this.lblTitle.TabIndex = 44;
             this.lblTitle.Text = "نشر الغرض";
             // 
-            // btnAddImage
-            // 
-            this.btnAddImage.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.btnAddImage.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(175)))), ((int)(((byte)(55)))));
-            this.btnAddImage.BorderRadius = 10;
-            this.btnAddImage.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnAddImage.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnAddImage.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnAddImage.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnAddImage.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(175)))), ((int)(((byte)(55)))));
-            this.btnAddImage.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnAddImage.ForeColor = System.Drawing.Color.White;
-            this.btnAddImage.Location = new System.Drawing.Point(502, 338);
-            this.btnAddImage.Name = "btnAddImage";
-            this.btnAddImage.Size = new System.Drawing.Size(148, 33);
-            this.btnAddImage.TabIndex = 9;
-            this.btnAddImage.Text = "أضافة صوره";
-            // 
             // errorProvider1
             // 
             this.errorProvider1.ContainerControl = this;
+            // 
+            // btnCloes
+            // 
+            this.btnCloes.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.btnCloes.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(175)))), ((int)(((byte)(55)))));
+            this.btnCloes.BorderRadius = 10;
+            this.btnCloes.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnCloes.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnCloes.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnCloes.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnCloes.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnCloes.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnCloes.ForeColor = System.Drawing.Color.White;
+            this.btnCloes.Location = new System.Drawing.Point(294, 354);
+            this.btnCloes.Name = "btnCloes";
+            this.btnCloes.Size = new System.Drawing.Size(148, 33);
+            this.btnCloes.TabIndex = 45;
+            this.btnCloes.Text = "خروج";
+            this.btnCloes.Click += new System.EventHandler(this.btnCloes_Click);
             // 
             // AddItem
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(694, 457);
-            this.Controls.Add(this.btnAddImage);
+            this.ClientSize = new System.Drawing.Size(577, 399);
+            this.Controls.Add(this.btnCloes);
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.lblTitleDistrict);
@@ -322,7 +323,6 @@
             this.Controls.Add(this.cbCategory);
             this.Controls.Add(this.cbDistrict);
             this.Controls.Add(this.DTPIncidenDate);
-            this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.txtGeneralDescription);
             this.Controls.Add(this.label1);
@@ -332,7 +332,6 @@
             this.Name = "AddItem";
             this.Text = "نشر الغرض";
             this.Load += new System.EventHandler(this.AddItem_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -353,10 +352,9 @@
         private Guna.UI2.WinForms.Guna2RadioButton rbtnObtained;
         private Guna.UI2.WinForms.Guna2RadioButton rbtnMissing;
         private System.Windows.Forms.Label lblTitleDistrict;
-        private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label lblTitle;
-        private Guna.UI2.WinForms.Guna2Button btnAddImage;
         private System.Windows.Forms.ErrorProvider errorProvider1;
+        private Guna.UI2.WinForms.Guna2Button btnCloes;
     }
 }

@@ -10,91 +10,114 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using WLRS_Project.Properties;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using static WLRS_Project.Items.Controls.ctrlLostItem;
 
 namespace WLRS_Project.Items.Controls
 {
     public partial class ctrlItemInfo : UserControl
     {
+        private clsItems_BLL _Item = new clsItems_BLL();
+        private clsItemsEntities _ItemsEntities = new clsItemsEntities();
+
+        private int _ItemID;
+        public int UserID;
+
         public bool IsEqualUserID = false;
+        public int? Status;
+
+        private clsClaim_BLL Claim = new clsClaim_BLL();
 
         public ctrlItemInfo()
         {
             InitializeComponent();
         }
 
-        private void SelectImageItem(int CategoryID)
+        private void _CheckLinkEditInfo(int UserID)
         {
-            switch ((ctrlLostItem.Categories)CategoryID)
+            if(UserID == clsGeneralUser.CurrentUser.UserID)
             {
-                case Categories.UniversityTools:
-                    ImageItem.Image = Resources.CollegeTolls;
-                    break;
-
-                case Categories.Money:
-                    ImageItem.Image = Resources.Money;
-                    break;
-
-                case Categories.Bags:
-                    ImageItem.Image = Resources.Bags;
-                    break;
-
-                case Categories.KeyAndCars:
-                    ImageItem.Image = Resources.KeyAndCars;
-                    break;
-
-                case Categories.ElectronicDeevices:
-                    ImageItem.Image = Resources.ElectronicDevices;
-                    break;
-
-                case Categories.Documents:
-                    ImageItem.Image = Resources.Documents;
-                    break;
-
-                case Categories.Other:
-                    ImageItem.Image = Resources.Other;
-                    break;
-
-                default:
-                    ImageItem.Image = Resources.Other;
-                    break;
+                if(_ItemsEntities.Status == enItemStatus.Punlished)
+                {
+                    llblEditInfo.Visible = true;
+                }
             }
         }
-        
+
+        private void CheckCodeNomber(string CodeNumber, enItemType ItemType)
+        {
+           int ClaimID = Claim.GetClaimIDByItemID(_ItemID);
+            if(ClaimID <= 0)
+            {
+                PlCodeNumber.Visible = false;
+                return;
+            }
+
+            clsClaimsEntities claimsEntities = Claim.FindClaim(ClaimID);
+
+            if(claimsEntities == null)
+            {
+                PlCodeNumber.Visible = false;
+                return;
+            }
+
+            int CurrentUserID = (int)clsGeneralUser.CurrentUser.UserID;
+            bool isHubAdmin = clsGeneralUser.CurrentUser.HubID != null;
+            bool ShouldShowCode = false;
+
+            if(isHubAdmin)
+                ShouldShowCode = true;
+
+            else if(CurrentUserID == claimsEntities.FinderUserID 
+                && claimsEntities.Status == enClaimStatus.Acceptable)
+            {
+                ShouldShowCode = true;
+            }
+
+            else if(CurrentUserID == claimsEntities.OwnerUserID && _ItemsEntities.Status == enItemStatus.Deposited)
+            {
+                ShouldShowCode = true;
+            }
+
+            PlCodeNumber.Visible = ShouldShowCode;
+            if(ShouldShowCode && !string.IsNullOrEmpty(CodeNumber))
+                lblCodeNumber.Text = CodeNumber;
+        }
 
         public void LoadDataItem(int ItemID)
         {
-            clsItems_BLL Item = new clsItems_BLL();
-            clsItemsEntities ItemsEntities = new clsItemsEntities();
+            _ItemID = ItemID;
+           
+           
+            _ItemsEntities = _Item.FindItem(ItemID);
 
-            ItemsEntities = Item.FindItem(ItemID);
+            if(_ItemsEntities.Status == enItemStatus.PendingDeposit)
+                CheckCodeNomber(_Item.GetCodeItemByItemID(ItemID).Trim(), _ItemsEntities.ItemType);
 
-            lblItemID.Text =  ItemsEntities.ItemID.ToString();
-            lblItemTitle.Text = ItemsEntities.Title;
-            txtDescription.Text = ItemsEntities.GeneralDescription;
-            lblStatus.Text = ItemsEntities.StatusText;
-            lblIncidentDate.Text = DateTime.Parse(ItemsEntities.IncidentDate.ToString()).ToString("dd/MM/yyy");
-            lblCreatedAt.Text = DateTime.Parse(ItemsEntities.CreatedAt.ToString()).ToString("dd/MM/yyy");
+            UserID = (int)_ItemsEntities.UserID;
 
-            clsCategories_BLL Category = new clsCategories_BLL();
-           lblCategory.Text = Category.GetCategoryNameByCategoryID(int.Parse(ItemsEntities.CategoryID.ToString()));
+            _CheckLinkEditInfo(UserID);
 
-            clsLocation_BLL location = new clsLocation_BLL();
-            lblDistrict.Text = location.GetLocationNameByLocationID(int.Parse(ItemsEntities.LocationID.ToString()));
+            lblItemID.Text =  _ItemsEntities.ItemID.ToString();
+            lblItemTitle.Text = _ItemsEntities.Title;
+            txtDescription.Text = _ItemsEntities.GeneralDescription;
+            Status = (int)_ItemsEntities.Status;
+            lblStatus.Text = _ItemsEntities.StatusText;
+            lblIncidentDate.Text = clsFormat.DateFormat(DateTime.Parse(_ItemsEntities.IncidentDate.ToString()));
+            lblCreatedAt.Text = clsFormat.DateFormat(DateTime.Parse(_ItemsEntities.CreatedAt.ToString()));
+            lblCategory.Text = _ItemsEntities.CategoriesEntities.CategoryName;
+            lblDistrict.Text = _ItemsEntities.LocationEntities.District;
 
-            //clsTrustedHubs_BLL TrustedHub = new clsTrustedHubs_BLL();
-            //lblHub.Text = TrustedHub.GetTrustedHubNameByHubID(int.Parse(TrustedHubsEntities.HubID.ToString()));
-
-            if (ItemsEntities.HubID !=null)
+            if (_ItemsEntities.HubID !=null)
             {
-                lblHub.Text = "مركز الشرطة";
+                lblHub.Text = _ItemsEntities.HubsEntities.HubName;
             }
             else
             {
                 lblHub.Text = "لم تحدد";
             }
            
-            if(ItemsEntities.ItemType == 0)
+            if(_ItemsEntities.ItemType == enItemType.Lost)
             {
                 lblItemType.Text = "مفقود";
                 lblTitleDate.Text = "تاريخ الذي فقد فيه";
@@ -105,24 +128,41 @@ namespace WLRS_Project.Items.Controls
                 lblTitleDate.Text = "تاريخ العثور";
             }
 
-           IsEqualUserID =  (clsGeneralUser.Users.UserID == ItemsEntities.UserID);
-
-            SelectImageItem(int.Parse(ItemsEntities.CategoryID.ToString()));
+           IsEqualUserID =  (clsGeneralUser.CurrentUser.UserID == _ItemsEntities.UserID);
         }
 
-        private void pictureBox4_Click(object sender, EventArgs e)
+        private void llblEditInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            Form frm = new AddItem(_ItemID);
+
+            frm.ShowDialog();
+
+            LoadDataItem(_ItemID);
+        }
+
+ 
+        private void guna2Panel6_Paint(object sender, PaintEventArgs e)
         {
 
         }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
+        private async void pbCopy_Click(object sender, EventArgs e)
         {
 
-        }
+            if (lblCodeNumber.Text != "[???]" || lblCodeNumber.Text != "")
+                Clipboard.SetText(lblCodeNumber.Text.Trim());
 
-        private void ctrlItemInfo_Load(object sender, EventArgs e)
-        {
+            pbCopy.Size = new Size(
+               pbCopy.Width - 4,
+               pbCopy.Height - 4
+              
+               );
+ 
+            await Task.Delay(100);
 
+            pbCopy.Size = new Size(
+                     pbCopy.Width + 4,
+                     pbCopy.Height + 4
+                     );
         }
     }
 }

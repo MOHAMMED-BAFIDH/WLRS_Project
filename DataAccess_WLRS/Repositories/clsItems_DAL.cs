@@ -41,6 +41,97 @@ namespace DataAccess_WLRS.Repositories
             return Items;
         }
 
+        public DataTable GetWaitingItems(int HubID)
+        {
+            DataTable Items = new DataTable();
+
+            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            {
+                using (SqlCommand Command = new SqlCommand("SP_GetWaitingItems", Connection))
+                {
+                    Command.CommandType = CommandType.StoredProcedure;
+
+                    Command.Parameters.AddWithValue("@HubID", HubID);
+
+                    Connection.Open();
+
+                    using (SqlDataReader Reader = Command.ExecuteReader())
+                    {
+                        if (Reader.HasRows)
+                        {
+                            Items.Load(Reader);
+                        }
+                    }
+                }
+            }
+
+            return Items;
+        }
+
+       public DataTable GetDepositItems(int HubID)
+        {
+            DataTable Items = new DataTable();
+
+            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            {
+                using (SqlCommand Command = new SqlCommand("SP_GetDepositItems", Connection))
+                {
+                    Command.CommandType = CommandType.StoredProcedure;
+
+                    Command.Parameters.AddWithValue("@HubID", HubID);
+
+                    Connection.Open();
+
+                    using (SqlDataReader Reader = Command.ExecuteReader())
+                    {
+                        if (Reader.HasRows)
+                        {
+                            Items.Load(Reader);
+                        }
+                    }
+                }
+            }
+
+            return Items;
+        }
+
+        public DataTable InfoPickupandLost(int ItemID)
+        {
+            DataTable Items = new DataTable();
+
+            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            {
+                string Query = @"Select CONCAT(' ',Finder.FirstName + ' ' + Finder.SecondName + ' ' + Finder.ThirdName + ' ' + Finder.LastName) as FullNamePickup,
+                                 	   Finder.Phone,
+                                 	   CONCAT(' ',Claimer.FirstName + ' ' + Claimer.SecondName + ' ' + Claimer.ThirdName + ' ' + Claimer.LastName) as FullNameLost
+                                  from Claims C
+                                 inner join Users Finder On Finder.UserID = C.FinderUserID
+                                 
+                                 left join Items I On C.ItemID = I.ItemID
+                                 
+                                 Left join Users Claimer On Claimer.UserID = C.OwnerUserID
+                                 
+                                 Where I.ItemID = @ItemID and I.Status in(2,3)";
+
+                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                {
+                    Command.Parameters.AddWithValue("@ItemID", ItemID);
+
+                    Connection.Open();
+
+                    using (SqlDataReader Reader = Command.ExecuteReader())
+                    {
+                        if (Reader.HasRows)
+                        {
+                            Items.Load(Reader);
+                        }
+                    }
+                }
+            }
+
+            return Items;
+        }
+        
         public clsItemsEntities Find(int ItemID)
         {
             clsItemsEntities ItemEntity = new clsItemsEntities();
@@ -61,20 +152,16 @@ namespace DataAccess_WLRS.Repositories
                         {
                             ItemEntity.ItemID = ItemID;
 
-                            ItemEntity.ItemType = (int)Reader["ItemType"];
+                            ItemEntity.ItemType = (enItemType)Reader["ItemType"];
                             ItemEntity.Title = Reader["Title"].ToString();
                             ItemEntity.GeneralDescription = Reader["Description"].ToString();
                             ItemEntity.IncidentDate = (DateTime)Reader["IncidentDate"];
-                            ItemEntity.Status = (int)Reader["Status"];
+                            ItemEntity.Status = (enItemStatus)Reader["Status"];
                             ItemEntity.CreatedAt = (DateTime)Reader["CreatedAt"];
                             ItemEntity.UserID = (int)Reader["UserID"];
                             ItemEntity.CategoryID = (int)Reader["CategoryID"];
-                            ItemEntity.LocationID = int.Parse(Reader["LocationID"].ToString());
+                            ItemEntity.LocationID = (int)Reader["LocationID"];
 
-                            if (Reader["ImagePath"] != null && Reader["ImagePath"] != DBNull.Value)
-                                ItemEntity.ImagePath = Reader["ImagePath"].ToString();
-                            else
-                                ItemEntity.ImagePath = null;
 
                             if (Reader["HubID"] != null && Reader["HubID"] != DBNull.Value)
                                 ItemEntity.HubID = (int)Reader["HubID"];
@@ -91,7 +178,7 @@ namespace DataAccess_WLRS.Repositories
         {
             throw new NotImplementedException();
         }
-
+       
         public bool Add(clsItemsEntities entity)
         {
             bool Saccessfully = false;
@@ -102,7 +189,7 @@ namespace DataAccess_WLRS.Repositories
                 {
                     Command.CommandType = CommandType.StoredProcedure;
 
-                    Command.Parameters.AddWithValue("@ItemType", entity.ItemType);
+                    Command.Parameters.AddWithValue("@ItemType", (int)entity.ItemType);
                     Command.Parameters.AddWithValue("@Title", entity.Title);
                     Command.Parameters.AddWithValue("@GeneralDescription", entity.GeneralDescription);
                     Command.Parameters.AddWithValue("@IncidentDate", entity.IncidentDate);
@@ -110,19 +197,24 @@ namespace DataAccess_WLRS.Repositories
                     Command.Parameters.AddWithValue("@CategoryID", entity.CategoryID);
                     Command.Parameters.AddWithValue("@LocationID", entity.LocationID);
 
-                    if (entity.ImagePath != null && entity.ImagePath != "")
-                        Command.Parameters.AddWithValue("@ImagePath", entity.ImagePath);
-                    else
-                        Command.Parameters.AddWithValue("@ImagePath", DBNull.Value);
+                    SqlParameter OutputParam = new SqlParameter("@NewID", SqlDbType.Int)
+                     {
+                        Direction = ParameterDirection.Output
+
+                    };
+                    Command.Parameters.Add(OutputParam);
 
                     Connection.Open();
 
                     object Result = Command.ExecuteNonQuery();
 
-                    if (Result != null && Result != DBNull.Value)
+                    if (Result != null && OutputParam.Value != DBNull.Value)
                     {
-                        Saccessfully = true;
+                        entity.ItemID = Convert.ToInt32(OutputParam.Value);
+
+                       Saccessfully = true;
                     }
+                    
                 }
             }
             return Saccessfully;
@@ -139,13 +231,9 @@ namespace DataAccess_WLRS.Repositories
                     Command.CommandType = CommandType.StoredProcedure;
 
                     Command.Parameters.AddWithValue("@ItemID", entity.ItemID);
+                    Command.Parameters.AddWithValue("@ItemType", (int)entity.ItemType);
                     Command.Parameters.AddWithValue("@Title", entity.Title);
                     Command.Parameters.AddWithValue("@GeneralDescription", entity.GeneralDescription);
-
-                    if (entity.ImagePath != null && entity.ImagePath != "")
-                        Command.Parameters.AddWithValue("@ImagePath", entity.ImagePath);
-                    else
-                        Command.Parameters.AddWithValue("@ImagePath", DBNull.Value);
 
                     Connection.Open();
 
@@ -161,8 +249,38 @@ namespace DataAccess_WLRS.Repositories
             return Saccessfully;
         }
 
+        public string GetCodeItemByItemID(int ItemID)
+        {
+            string CodeNumber = string.Empty;
 
-       public bool Delete(int ID)
+            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            {
+                string Query = @"Select ClaimCode from Claims Where ItemID = @ItemID and ClaimCode is not null";
+
+                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                {
+                    Command.Parameters.AddWithValue("@ItemID", ItemID);
+
+                    try
+                    {
+                        Connection.Open();
+
+                        object Result = Command.ExecuteScalar();
+
+                        if (Result != null && Result != DBNull.Value)
+                            CodeNumber = Result.ToString();
+                    }
+                    catch (Exception)
+                    {
+                        //Console.WriteLine("Error: " + Ex.Message);
+                    }
+                }
+            }
+
+            return CodeNumber;
+        }
+
+        public bool Delete(int ID)
         {
             throw new NotImplementedException();
         }
@@ -173,7 +291,7 @@ namespace DataAccess_WLRS.Repositories
 
             using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
             {
-                string Query = @"Select Count(*) as TotalItems from Items";
+                string Query = @"Select Count(*) as TotalItems from Items Where Status not In(3,4)";
 
                 using (SqlCommand Command = new SqlCommand(Query, Connection))
                 {

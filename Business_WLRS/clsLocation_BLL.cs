@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data;
+using Entities_WLRS;
 
 namespace Business_WLRS
 {
@@ -28,6 +29,11 @@ namespace Business_WLRS
         public  DataTable GetAllDistrict()
         {
             return _LocationRepository.GetAllDistrict();
+        }
+
+        public clsLocationEntities FindLocatio(int LocationID)
+        {
+            return _LocationRepository.Find(LocationID);
         }
 
         public int? GetLocationIDByLocationName(string locationName)

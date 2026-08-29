@@ -12,6 +12,11 @@ namespace DataAccess_WLRS.Interface
     {
 
         DataTable GetAll(int PageNumber);
+        string GetCodeItemByItemID(int ItemID);
+        DataTable GetWaitingItems(int HubID);
+        DataTable GetDepositItems(int HubID);
+
+        DataTable InfoPickupandLost(int ItemID);
 
         int GetTotalItems();
 

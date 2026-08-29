@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using WLRS_Project;
 using Entities_WLRS;
+using DataAccess_WLRS.Repositories;
 
 namespace Business_WLRS
 {
@@ -16,15 +17,21 @@ namespace Business_WLRS
     {
 
         private readonly IUsersRepository _UsersRepository;
+        private readonly ILocationRepository _LocationRepository;
+        private readonly ITrustedHubs _TrustedHubs;
 
         public clsUsers_BLL()
         {
             _UsersRepository = new ClsUsers_DAL();
+            _LocationRepository = new clsLocation_DAL();
+            _TrustedHubs = new clsTrustedHubs_DAL();
         }
 
-        public clsUsers_BLL(IUsersRepository UsersRepository)
+        public clsUsers_BLL(IUsersRepository UsersRepository, ILocationRepository LocationRepository,ITrustedHubs TrustedHubs)
         {
             _UsersRepository = UsersRepository;
+            _LocationRepository = LocationRepository;
+            _TrustedHubs  =  TrustedHubs;
         }
 
         public DataTable GetAllUsers()
@@ -34,7 +41,10 @@ namespace Business_WLRS
 
         public clsUsersEntities FindUser(int UserID)
         {
-            return _UsersRepository.Find(UserID);
+            clsUsersEntities User =  _UsersRepository.Find(UserID);
+            User.LocationsEntities = _LocationRepository.Find((int)User.LocationID);
+
+            return User;
         }
 
         public clsUsersEntities IsExistUserByEmailOrPhoneAndPassword(string EmailOrPhone,string Password)
@@ -69,6 +79,13 @@ namespace Business_WLRS
         public bool CheckPhoneIsExist(string Phone)
         {
             return _UsersRepository.CheckPhoneIsExist(Phone);
+        }
+
+        public bool ChangePassword(int UserID, string Password)
+        {
+            Password = clsValidation.ComputeHash(Password);
+
+            return _UsersRepository.ChangePassword(UserID, Password);
         }
 
         public bool SaveUser(clsUsersEntities UsersEntities)

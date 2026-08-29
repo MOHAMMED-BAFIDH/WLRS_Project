@@ -9,7 +9,7 @@ namespace Entities_WLRS
     public class clsCategoriesEntities
     {
         public int? CategoryID {  get; set; }
-        public int? CategoryName { get; set; }
+        public string CategoryName { get; set; }
         public string Description { get; set; }
 
     }

@@ -1,4 +1,5 @@
 ﻿using Business_WLRS;
+using Entities_WLRS;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,6 +10,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using WLRS_Project.Properties;
+using static WLRS_Project.Items.Controls.ctrlLostItem;
+using static WLRS_Project.Users.AddNewUpdateUser;
 
 namespace WLRS_Project.Items.Controls
 {
@@ -16,11 +19,16 @@ namespace WLRS_Project.Items.Controls
     {
         public int ItemID;
 
+        private clsItems_BLL _item = new clsItems_BLL();
+
+        private clsItemsEntities _ItemsEntities = new clsItemsEntities();
+
         public ctrlLostItem()
         {
             InitializeComponent();
+            this.DoubleBuffered = true;
+            this.SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint| ControlStyles.OptimizedDoubleBuffer, true);
         }
-
          
         public enum Categories { Documents = 1,  ElectronicDeevices = 2,Money = 3, KeyAndCars = 4,Bags =5 ,UniversityTools = 6 , Other =7 };
 
@@ -82,38 +90,83 @@ namespace WLRS_Project.Items.Controls
             }
         }
 
+
+        public delegate void de_DataLoadItems(object sender, bool isload);
+
+        public event de_DataLoadItems OnDataLoadItems;
+
         private void CheckUser(int UserID)
         {
-            ImageYouPost.Visible = (clsGeneralUser.Users.UserID == UserID);
+            ImageYouPost.Visible = (clsGeneralUser.CurrentUser.UserID == UserID);
         }
 
-        private void CheckRequiredByItemID(int UserID,int ItemType)
+        private void CheckRequiredByItemID(int UserID, enItemType ItemType)
         {
-            clsClaim_BLL Claim = new clsClaim_BLL();
+            clsClaim_BLL Claim = new clsClaim_BLL();           
 
-            if (Claim.IsRequiredByItemID(ItemID))
+            enClaimStatus status = Claim.GetStatusClaimItem(ItemID);
+
+            if (status == enClaimStatus.Unacceptable)
             {
-                lblTitle.Text = "قيد المطالبة";
-                if (clsGeneralUser.Users.UserID != UserID)
+
+                if(Claim.IsRequiredByItemIDandOwnerUserID(ItemID, (int)clsGeneralUser.CurrentUser.UserID))
+               { 
+                    lblTitle.Text = "تم رفضك؟";
                     this.Enabled = false;
+                }
+
+                return;
             }
-            else if (ItemType == 0)
+
+            if (ItemType == enItemType.Lost )
                 lblTitle.Text = "مفقود";
             else
+            {
                 lblTitle.Text = "محصول عليه";
+                if (_ItemsEntities.Status == enItemStatus.Punlished && status == enClaimStatus.None || status == enClaimStatus.Unacceptable)
+                    return;
+            }
+            int OwnerUserID = Claim.FindClaim(Claim.GetClaimIDByItemID(ItemID)).OwnerUserID;
+          
+            if (_ItemsEntities.Status == enItemStatus.PendingDeposit)
+            {
+                lblTitle.Text = "قيد التسليم";
+
+                //if (OwnerUserID == clsGeneralUser.CurrentUser.UserID)
+                //    return;
+
+                if (clsGeneralUser.CurrentUser.UserID != UserID)
+                    this.Enabled = false;
+            }
+            else
+            {
+                if ( status == enClaimStatus.Hanging && _ItemsEntities.Status == enItemStatus.Punlished &&
+                    _ItemsEntities.ItemType != enItemType.Lost)
+                {
+                    if (clsGeneralUser.CurrentUser.UserID != UserID)
+                    {
+                        lblTitle.Text = "قيد المطالبة";
+                        this.Enabled = false;
+                    }
+                    else if(_ItemsEntities.ItemType != enItemType.Lost) 
+                        lblTitle.Text = "الغرض مطلوب";
+                }
+            }
         }
 
         public void LoadItemData(DataRow row)
         {
             this.Visible = true;
             ItemID = (int)row["ItemID"];
+
+            _ItemsEntities = _item.FindItem(ItemID);
             int UserID = (int)row["UserID"];
 
-            CheckRequiredByItemID(UserID, (int)row["ItemType"]);
+            CheckRequiredByItemID(UserID, (enItemType)row["ItemType"]);
 
             Category = (ctrlLostItem.Categories)row["CategoryID"];
 
-            btnTitlePost.Text = row["Title"].ToString();
+            txtTitlePost.Text = row["Title"].ToString();
           
             CheckUser(UserID);
         }
@@ -123,6 +176,8 @@ namespace WLRS_Project.Items.Controls
             Form frm = new ItemInfo(ItemID);
 
             frm.ShowDialog();
+
+            OnDataLoadItems?.Invoke(this, true);
         }
 
         private void btnTitlePost_Click(object sender, EventArgs e)

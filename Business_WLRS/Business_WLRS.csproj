@@ -45,6 +45,7 @@
     <Compile Include="clsClaim_BLL.cs" />
     <Compile Include="clsItems_BLL.cs" />
     <Compile Include="clsLocation_BLL.cs" />
+    <Compile Include="clsTrustedHubs_BLL.cs" />
     <Compile Include="clsUsers_BLL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

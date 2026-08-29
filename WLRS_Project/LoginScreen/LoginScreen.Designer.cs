@@ -152,6 +152,7 @@
             this.txtEmailOrPhone.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.txtEmailOrPhone.ForeColor = System.Drawing.Color.Black;
             this.txtEmailOrPhone.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtEmailOrPhone.IconRight = global::WLRS_Project.Properties.Resources.Email_32;
             this.txtEmailOrPhone.IconRightSize = new System.Drawing.Size(29, 29);
             this.txtEmailOrPhone.Location = new System.Drawing.Point(56, 94);
             this.txtEmailOrPhone.Name = "txtEmailOrPhone";
@@ -179,7 +180,8 @@
             this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.txtPassword.ForeColor = System.Drawing.Color.Black;
             this.txtPassword.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.txtPassword.IconRightSize = new System.Drawing.Size(29, 29);
+            this.txtPassword.IconRight = global::WLRS_Project.Properties.Resources.Password_32;
+            this.txtPassword.IconRightSize = new System.Drawing.Size(32, 32);
             this.txtPassword.Location = new System.Drawing.Point(56, 175);
             this.txtPassword.MaxLength = 30;
             this.txtPassword.Name = "txtPassword";

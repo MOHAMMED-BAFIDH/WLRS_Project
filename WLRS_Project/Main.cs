@@ -8,6 +8,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using WLRS_Project.Admin;
+using WLRS_Project.Claims;
 using WLRS_Project.Items;
 using WLRS_Project.Items.Controls;
 using WLRS_Project.List_Users;
@@ -22,22 +24,70 @@ namespace WLRS_Project
             InitializeComponent();
         }
 
-        private void ListUsersToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            Form frm = new UserInfo(int.Parse(clsGeneralUser.Users.UserID.ToString()));
-
-            frm.ShowDialog();
-        }
-
         private void ManagementItemsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Form frm = new ListItems();
+            Form frm = new LostItems();
 
             frm.ShowDialog();
         }
 
-        private void Main_Load_1(object sender, EventArgs e)
+
+        private void ListItemsToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            Form frm = new ListItems((int)clsGeneralUser.CurrentUser.HubID);
+
+            frm.ShowDialog();
+        }
+
+        private void Main_Shown(object sender, EventArgs e)
+        {
+            switch(clsGeneralUser.CurrentUser.UserRole)
+            {
+                case 1:
+                    ListItemsToolStripMenuItem.Visible = false;
+                    ManagementAdminToolStripMenuItem.Visible = false;
+                    break;
+
+                case 2:
+                    ManagementAdminToolStripMenuItem.Visible = false;
+                    break;
+
+                case 3:
+                    break;
+            }
+        }
+
+        private void ClaimNotificationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form frm = new ClaimNotification();
+
+            frm.ShowDialog();
+        }
+
+        private void DetailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form frm = new UserInfo(int.Parse(clsGeneralUser.CurrentUser.UserID.ToString()));
+
+            frm.ShowDialog();
+        }
+
+        private void SignOutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void ManagementAdminToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form frm = new ListAdmin();
+
+            frm.ShowDialog();
+        }
+
+        private void ChangePasswordToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form frm = new ChangePassword((int)clsGeneralUser.CurrentUser.UserID);
+
+            frm.ShowDialog();
         }
     }
 }
