@@ -38,11 +38,11 @@ namespace WLRS_Project.Users
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
-        private void ChangePassword_Load(object sender, EventArgs e)
+        private async void ChangePassword_Load(object sender, EventArgs e)
         {
             ctrlUserCard1.LoadDataUserInfo(_UserID);
 
-            _CurrentPassword = _User.FindUser(_UserID).Password;
+            _CurrentPassword = (await _User.FindUserAsync(_UserID))?.Password;
 
         }
 

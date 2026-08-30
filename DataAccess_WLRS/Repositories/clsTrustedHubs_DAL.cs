@@ -13,51 +13,53 @@ namespace DataAccess_WLRS.Repositories
 {
     public class clsTrustedHubs_DAL : ITrustedHubs
     {
-        public DataTable GetAllHubsName()
+       public async Task<DataTable> GetAllHubsNameAsync()
         {
             DataTable dataTable = new DataTable();
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select HubName from TrustedHubs Order By HubID";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    try
+                    string Query = @"Select HubName from TrustedHubs Order By HubID";
+
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Connection.Open();
-                        using (SqlDataReader reader = Command.ExecuteReader())
-                        {
-                            if (reader.HasRows)
+
+                            Connection.Open();
+                            using (SqlDataReader reader = Command.ExecuteReader())
                             {
-                                dataTable.Load(reader);
+                                if (reader.HasRows)
+                                {
+                                    dataTable.Load(reader);
+                                }
                             }
-                        }
-                    }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
                     }
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return dataTable;
         }
 
-       public int GetHubIDByHubName(string hubName)
+       public async Task<int> GetHubIDByHubNameAsync(string hubName)
         {
             int? HubID = null;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select HubID from TrustedHubs
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    string Query = @"Select HubID from TrustedHubs
                                  Where HubName = @hubName";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-                    Command.Parameters.AddWithValue("@hubName", hubName);
-
-                    try
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
+                        Command.Parameters.AddWithValue("@hubName", hubName);
+
                         Connection.Open();
 
                         object Result = Command.ExecuteScalar();
@@ -67,31 +69,31 @@ namespace DataAccess_WLRS.Repositories
                         else
                             HubID = null;
                     }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
-                    }
-                }
 
+                }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return (int)HubID;
         }
 
-        public string GetHubNameByHubID(int HubID)
+       public async Task<string> GetHubNameByHubIDAsync(int HubID)
         {
             string HubName = null;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select HubName from TrustedHubs
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    string Query = @"Select HubName from TrustedHubs
                                  Where HubID  = @HubID";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-                    Command.Parameters.AddWithValue("@HubID", HubID);
-
-                    try
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
+                        Command.Parameters.AddWithValue("@HubID", HubID);
+
                         Connection.Open();
 
                         object Result = Command.ExecuteScalar();
@@ -101,12 +103,12 @@ namespace DataAccess_WLRS.Repositories
                         else
                             HubName = null;
                     }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
-                    }
-                }
 
+                }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return HubName;
         }
@@ -114,18 +116,17 @@ namespace DataAccess_WLRS.Repositories
        public string  GetAddressByHubName(string hubName)
         {
             string Address = null;
-
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select AddressDetails from TrustedHubs
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    string Query = @"Select AddressDetails from TrustedHubs
                                  Where HubName  = @hubName";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-                    Command.Parameters.AddWithValue("@hubName", hubName);
-
-                    try
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
+                        Command.Parameters.AddWithValue("@hubName", hubName);
+
                         Connection.Open();
 
                         object Result = Command.ExecuteScalar();
@@ -135,12 +136,12 @@ namespace DataAccess_WLRS.Repositories
                         else
                             Address = null;
                     }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
-                    }
-                }
 
+                }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return Address;
         }
@@ -149,17 +150,18 @@ namespace DataAccess_WLRS.Repositories
         {
             string ContactNumber = null;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select ContactNumber from TrustedHubs
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    string Query = @"Select ContactNumber from TrustedHubs
                                  Where HubName  = @hubName";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-                    Command.Parameters.AddWithValue("@hubName", hubName);
-
-                    try
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
+                        Command.Parameters.AddWithValue("@hubName", hubName);
+
                         Connection.Open();
 
                         object Result = Command.ExecuteScalar();
@@ -169,159 +171,180 @@ namespace DataAccess_WLRS.Repositories
                         else
                             ContactNumber = null;
                     }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
-                    }
-                }
 
+                }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return ContactNumber;
         }
 
-        public bool Add( clsTrustedHubsEntities entity)
+        public async Task<bool> AddAsync( clsTrustedHubsEntities entity)
         {
             bool Saccessfully = false;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
 
-                using (SqlCommand Command = new SqlCommand("SP_InsertTrustedHub", Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.CommandType = CommandType.StoredProcedure;
 
-                    Command.Parameters.AddWithValue("@HubName", entity.HubName);
-                    Command.Parameters.AddWithValue("@AddressDetails", entity.AddressDetails);
-                    Command.Parameters.AddWithValue("@ContactNumber", entity.ContactNumber);
-
-                    SqlParameter OutputParam = new SqlParameter("@NewID", SqlDbType.Int)
+                    using (SqlCommand Command = new SqlCommand("SP_InsertTrustedHub", Connection))
                     {
-                        Direction = ParameterDirection.Output
+                        Command.CommandType = CommandType.StoredProcedure;
 
-                    };
-                    Command.Parameters.Add(OutputParam);
+                        Command.Parameters.AddWithValue("@HubName", entity.HubName);
+                        Command.Parameters.AddWithValue("@AddressDetails", entity.AddressDetails);
+                        Command.Parameters.AddWithValue("@ContactNumber", entity.ContactNumber);
 
-                    Connection.Open();
+                        SqlParameter OutputParam = new SqlParameter("@NewID", SqlDbType.Int)
+                        {
+                            Direction = ParameterDirection.Output
 
-                    object Result = Command.ExecuteNonQuery();
+                        };
+                        Command.Parameters.Add(OutputParam);
 
-                    if (Result != null && OutputParam.Value != DBNull.Value)
-                    {
-                        entity.HubID = Convert.ToInt32(OutputParam.Value);
+                        Connection.Open();
 
-                        Saccessfully = true;
+                        object Result = Command.ExecuteNonQuery();
+
+                        if (Result != null && OutputParam.Value != DBNull.Value)
+                        {
+                            entity.HubID = Convert.ToInt32(OutputParam.Value);
+
+                            Saccessfully = true;
+                        }
+
                     }
-
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return Saccessfully;
         }
 
-        public bool Delete(int ID)
+        public async Task<bool> DeleteAsync(int ID)
         {
             throw new NotImplementedException();
         }
 
-        public clsTrustedHubsEntities Find(int HubID)
+        public async Task<clsTrustedHubsEntities> FindAsync(int HubID)
         {
             clsTrustedHubsEntities HubsEntities = new clsTrustedHubsEntities();
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-
-                string Query = @"Select * From TrustedHubs Where HubID = @HubID";
-
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
 
-                    Command.Parameters.AddWithValue("@HubID", HubID);
+                    string Query = @"Select * From TrustedHubs Where HubID = @HubID";
 
-                    Connection.Open();
-
-                    using (SqlDataReader Reader = Command.ExecuteReader())
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        if (Reader.Read())
+
+                        Command.Parameters.AddWithValue("@HubID", HubID);
+
+                        Connection.Open();
+
+                        using (SqlDataReader Reader = Command.ExecuteReader())
                         {
-                            HubsEntities.HubID = HubID;
-                            HubsEntities.HubName = Reader["HubName"].ToString();
-                            HubsEntities.AddressDetails = Reader["AddressDetails"].ToString();
-                            HubsEntities.ContactNumber = Reader["ContactNumber"].ToString();
+                            if (Reader.Read())
+                            {
+                                HubsEntities.HubID = HubID;
+                                HubsEntities.HubName = Reader["HubName"].ToString();
+                                HubsEntities.AddressDetails = Reader["AddressDetails"].ToString();
+                                HubsEntities.ContactNumber = Reader["ContactNumber"].ToString();
+                            }
+                            else
+                                HubsEntities = null;
                         }
-                        else
-                            HubsEntities = null;
                     }
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return HubsEntities;
         }
 
-        public DataTable GetAll()
+        public async Task<DataTable> GetAllAsync()
         {
             DataTable dataTable = new DataTable();
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select * from TrustedHubs Order By HubID";
-
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    try
+                    string Query = @"Select * from TrustedHubs Order By HubID";
+
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Connection.Open();
-                        using (SqlDataReader reader = Command.ExecuteReader())
-                        {
-                            if (reader.HasRows)
+                            Connection.Open();
+                            using (SqlDataReader reader = Command.ExecuteReader())
                             {
-                                dataTable.Load(reader);
+                                if (reader.HasRows)
+                                {
+                                    dataTable.Load(reader);
+                                }
                             }
-                        }
-                    }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
                     }
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return dataTable;
         }
 
-        public bool IsExist(int ID)
+        public async Task<bool> IsExistAsync(int ID)
         {
             throw new NotImplementedException();
         }
 
-        public bool Update(clsTrustedHubsEntities entity)
+        public async Task<bool> UpdateAsync(clsTrustedHubsEntities entity)
         {
 
             bool Saccessfully = false;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Update TrustedHubs
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    string Query = @"Update TrustedHubs
                            Set	HubName = @HubName,
                            		AddressDetails = @AddressDetails,
                            		ContactNumber = @ContactNumber
                            		Where HubID = @HubID";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-
-                    Command.Parameters.AddWithValue("@HubID", entity.HubID);
-                    Command.Parameters.AddWithValue("@HubName", entity.HubName);
-                    Command.Parameters.AddWithValue("@AddressDetails", entity.AddressDetails);
-                    Command.Parameters.AddWithValue("@ContactNumber", entity.ContactNumber);
-
-                    Connection.Open();
-
-                    object Result = Command.ExecuteNonQuery();
-
-                    if (Result != null && Result != DBNull.Value)
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Saccessfully = true;
+
+                        Command.Parameters.AddWithValue("@HubID", entity.HubID);
+                        Command.Parameters.AddWithValue("@HubName", entity.HubName);
+                        Command.Parameters.AddWithValue("@AddressDetails", entity.AddressDetails);
+                        Command.Parameters.AddWithValue("@ContactNumber", entity.ContactNumber);
+
+                        Connection.Open();
+
+                        object Result = Command.ExecuteNonQuery();
+
+                        if (Result != null && Result != DBNull.Value)
+                        {
+                            Saccessfully = true;
+                        }
                     }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return Saccessfully;
         }
        

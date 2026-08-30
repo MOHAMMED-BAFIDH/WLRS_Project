@@ -44,16 +44,16 @@ namespace WLRS_Project.Items.Controls
             }
         }
 
-        private void CheckCodeNomber(string CodeNumber, enItemType ItemType)
+        private async void CheckCodeNomber(string CodeNumber, enItemType ItemType)
         {
-           int ClaimID = Claim.GetClaimIDByItemID(_ItemID);
+           int ClaimID = await Claim.GetClaimIDByItemIDAsync(_ItemID);
             if(ClaimID <= 0)
             {
                 PlCodeNumber.Visible = false;
                 return;
             }
 
-            clsClaimsEntities claimsEntities = Claim.FindClaim(ClaimID);
+            clsClaimsEntities claimsEntities = await Claim.FindClaimAsync(ClaimID);
 
             if(claimsEntities == null)
             {
@@ -84,15 +84,15 @@ namespace WLRS_Project.Items.Controls
                 lblCodeNumber.Text = CodeNumber;
         }
 
-        public void LoadDataItem(int ItemID)
+        public async void LoadDataItem(int ItemID)
         {
             _ItemID = ItemID;
            
            
-            _ItemsEntities = _Item.FindItem(ItemID);
+            _ItemsEntities =await _Item.FindItemAsync(ItemID);
 
             if(_ItemsEntities.Status == enItemStatus.PendingDeposit)
-                CheckCodeNomber(_Item.GetCodeItemByItemID(ItemID).Trim(), _ItemsEntities.ItemType);
+                CheckCodeNomber((await _Item.GetCodeItemByItemIDAsync(ItemID)).Trim(), _ItemsEntities.ItemType);
 
             UserID = (int)_ItemsEntities.UserID;
 

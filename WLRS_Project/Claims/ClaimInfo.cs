@@ -23,17 +23,17 @@ namespace WLRS_Project.Claims
             _ClaimID = ClaimID;
         }
 
-        private void LoadDataClaim()
+        private async void LoadDataClaim()
         {
             clsClaim_BLL Claim = new clsClaim_BLL();
 
-            clsClaimsEntities ClaimEntites = Claim.FindClaim(_ClaimID);
+            clsClaimsEntities ClaimEntites =await Claim.FindClaimAsync(_ClaimID);
 
             lblLostUserName.Text = ClaimEntites.OwnerUsersEntities.FullName;
 
             clsTrustedHubs_BLL TrustedHubs = new clsTrustedHubs_BLL();
-
-            lblHubName.Text = TrustedHubs.GetHubNameByHubID( (int)ClaimEntites.ItemsEntities.HubID);
+            if(ClaimEntites.ItemsEntities.HubID != null)
+                lblHubName.Text =await TrustedHubs.GetHubNameByHubID( (int)ClaimEntites.ItemsEntities.HubID);
 
             lblClaimID.Text = ClaimEntites.ClaimID.ToString();
             txtClaimerDetails.Text = ClaimEntites.ClaimerDetails;

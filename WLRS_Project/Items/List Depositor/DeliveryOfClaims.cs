@@ -23,13 +23,13 @@ namespace WLRS_Project.Items.List_Depositor
             _ItemID = ItemID;
         }
 
-        private void LoadInfoPickupLost()
+        private async void LoadInfoPickupLost()
         {
             DataTable dtInfo = new DataTable();
 
             clsItems_BLL Item = new clsItems_BLL();
 
-            dtInfo = Item.InfoPickupandLost(_ItemID);
+            dtInfo =await Item.InfoPickupandLostAsync(_ItemID);
 
             foreach (DataRow row in dtInfo.Rows)
             {
@@ -41,13 +41,13 @@ namespace WLRS_Project.Items.List_Depositor
             }
         }
 
-        private void btnDeposit_Click(object sender, EventArgs e)
+        private async void btnDeposit_Click(object sender, EventArgs e)
         {
             clsClaim_BLL Claim = new clsClaim_BLL();
 
            if (MessageBox.Show("هل انت متأكد من تسليم المفقود", "هل انت متأكد", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
             {
-                if (Claim.DeliveryDone(_ClaimID))
+                if (await Claim.DeliveryDoneAsync(_ClaimID))
                 {
                     MessageBox.Show("تم تسليم المفقود", "تمت العملية", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
@@ -58,11 +58,11 @@ namespace WLRS_Project.Items.List_Depositor
             }
         }
 
-        private void DeliveryOfClaims_Load(object sender, EventArgs e)
+        private async void DeliveryOfClaims_Load(object sender, EventArgs e)
         {
             clsClaim_BLL Claim = new clsClaim_BLL();
 
-            _ClaimID = Claim.GetClaimIDByItemID(_ItemID);
+            _ClaimID = await Claim.GetClaimIDByItemIDAsync(_ItemID);
 
             ctrlItemInfo1.LoadDataItem(_ItemID);
 

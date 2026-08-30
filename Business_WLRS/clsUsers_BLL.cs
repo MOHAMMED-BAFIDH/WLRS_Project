@@ -34,15 +34,17 @@ namespace Business_WLRS
             _TrustedHubs  =  TrustedHubs;
         }
 
-        public DataTable GetAllUsers()
+        public Task<DataTable> GetAllUsers()
         {
-           return _UsersRepository.GetAll();
+           return _UsersRepository.GetAllAsync();
         }
 
-        public clsUsersEntities FindUser(int UserID)
+        public async Task<clsUsersEntities> FindUserAsync(int UserID)
         {
-            clsUsersEntities User =  _UsersRepository.Find(UserID);
-            User.LocationsEntities = _LocationRepository.Find((int)User.LocationID);
+             clsUsersEntities User = await _UsersRepository.FindAsync(UserID);
+
+            if(User != null)
+                User.LocationsEntities = await _LocationRepository.FindAsync((int)User.LocationID);
 
             return User;
         }
@@ -66,9 +68,9 @@ namespace Business_WLRS
             return null;
         }
 
-        public bool IsExistUser(int UserID)
+        public Task<bool> IsExistUser(int UserID)
         {
-            return _UsersRepository.IsExist(UserID);
+            return _UsersRepository.IsExistAsync(UserID);
         }
 
         public bool CheckEmailIsExist(string Email)
@@ -88,7 +90,7 @@ namespace Business_WLRS
             return _UsersRepository.ChangePassword(UserID, Password);
         }
 
-        public bool SaveUser(clsUsersEntities UsersEntities)
+        public async Task<bool> SaveUserAsync(clsUsersEntities UsersEntities)
         {
             
             switch (UsersEntities.Mode)
@@ -97,7 +99,7 @@ namespace Business_WLRS
 
                     UsersEntities.Password = clsValidation.ComputeHash(UsersEntities.Password);
 
-                    if (_UsersRepository.Add(UsersEntities))
+                    if (await _UsersRepository.AddAsync(UsersEntities))
                     {
                         UsersEntities.Mode = enMode.Update;
                         return true;
@@ -105,7 +107,7 @@ namespace Business_WLRS
                     break;
 
                     case enMode.Update:
-                        return _UsersRepository.Update(UsersEntities);
+                        return await _UsersRepository.UpdateAsync(UsersEntities);
 
             }
 

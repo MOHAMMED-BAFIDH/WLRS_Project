@@ -24,11 +24,11 @@ namespace WLRS_Project.Users
             InitializeComponent();
         }
 
-        public void LoadDataUserInfo(int UserID)
+        public async void LoadDataUserInfo(int UserID)
         {
             _UserID = UserID;
 
-            _UserEntities = _User.FindUser(UserID);
+            _UserEntities =await _User.FindUserAsync(UserID);
 
             lblUserID.Text = _UserEntities.UserID.ToString();
             lblFirstName.Text = _UserEntities.FirstName;
@@ -41,7 +41,7 @@ namespace WLRS_Project.Users
             lblDateEnroll.Text = _UserEntities.CreatedAt.ToString("dd/MM/yyy");
 
             clsLocation_BLL Location = new clsLocation_BLL();
-            lblDistrict.Text = Location.GetLocationNameByLocationID(UserID);
+            lblDistrict.Text = await Location.GetLocationNameByLocationIDAsync((int)_UserEntities.LocationID);
         }
 
         private void ctrlUserCard_Load(object sender, EventArgs e)

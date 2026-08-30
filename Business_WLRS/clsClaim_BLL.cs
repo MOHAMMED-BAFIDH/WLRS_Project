@@ -39,42 +39,42 @@ namespace Business_WLRS
             _ItemsRepository = ItemsRepository;
         }
 
-        public DataTable GetAllClaimsByUserID(int UserID)
+        public Task<DataTable> GetAllClaimsByUserIDAsync(int UserID)
         {
-            return _ClaimsRepository.GetAllClaimsByUserID(UserID);
+            return _ClaimsRepository.GetAllClaimsByUserIDAsync(UserID);
         }
 
-        public clsClaimsEntities FindClaim(int ClaimID)
+        public async Task<clsClaimsEntities> FindClaimAsync(int ClaimID)
         {
-            clsClaimsEntities ClaimsEntities = _ClaimsRepository.Find(ClaimID);
+            clsClaimsEntities ClaimsEntities =await _ClaimsRepository.FindAsync(ClaimID);
 
-            ClaimsEntities.ItemsEntities = _ItemsRepository.Find(ClaimsEntities.ItemID);
+            ClaimsEntities.ItemsEntities =await _ItemsRepository.FindAsync(ClaimsEntities.ItemID);
 
-            ClaimsEntities.OwnerUsersEntities = _UsersRepository.Find(ClaimsEntities.OwnerUserID);
+            ClaimsEntities.OwnerUsersEntities =await _UsersRepository.FindAsync(ClaimsEntities.OwnerUserID);
             
             if(ClaimsEntities.FinderUserID != null)
-                ClaimsEntities.FinderUsersEntities = _UsersRepository.Find((int)ClaimsEntities.FinderUserID);
+                ClaimsEntities.FinderUsersEntities =await _UsersRepository.FindAsync((int)ClaimsEntities.FinderUserID);
 
             return ClaimsEntities;
         }
 
-        public bool AddClaim(clsClaimsEntities ClaimsEntities)
+        public async Task<bool> AddClaimAsync(clsClaimsEntities ClaimsEntities)
         {
-            return _ClaimsRepository.Add(ClaimsEntities);
+            return await _ClaimsRepository.AddAsync(ClaimsEntities);
         }
-        public bool IsRequiredByItemIDandOwnerUserID(int ItemID,int OwnerUserID)
+        public async Task<bool> IsRequiredByItemIDandOwnerUserIDAsync(int ItemID,int OwnerUserID)
         {
-            return _ClaimsRepository.IsRequiredByItemIDandOwnerUserID(ItemID, OwnerUserID);
-        }
-
-        public int GetClaimIDByItemID(int ItemID)
-        {
-            return _ClaimsRepository.GetClaimIDByItemID(ItemID);
+            return await _ClaimsRepository.IsRequiredByItemIDandOwnerUserIDAsync(ItemID, OwnerUserID);
         }
 
-        public bool IsExistUserInClaim(int UserID)
+        public async Task<int> GetClaimIDByItemIDAsync(int ItemID)
         {
-            return _ClaimsRepository.IsExistUserInClaim(UserID);
+            return await _ClaimsRepository.GetClaimIDByItemIDAsync(ItemID);
+        }
+
+        public async Task<bool> IsExistUserInClaimAsync(int UserID)
+        {
+            return await _ClaimsRepository.IsExistUserInClaimAsync(UserID);
         }
 
         public bool SendGmail(int ItemID)
@@ -82,19 +82,19 @@ namespace Business_WLRS
             return false;
         }
 
-        public bool DeliveryDone(int ClaimID)
+        public async Task<bool> DeliveryDoneAsync(int ClaimID)
         {
-            return _ClaimsRepository.DeliveryDone(ClaimID);
+            return await _ClaimsRepository.DeliveryDoneAsync(ClaimID);
         }
 
-        public bool DeliveryOfTheLost(clsClaimsEntities entity, int HubID)
+        public async Task<bool> DeliveryOfTheLostAsync(clsClaimsEntities entity, int HubID)
         {
-            return _ClaimsRepository.DeliveryOfTheLost(entity, HubID);
+            return await _ClaimsRepository.DeliveryOfTheLostAsync(entity, HubID);
         }
 
-        public bool DeliveryConfirmation( int ItemID)
+        public async Task<bool> DeliveryConfirmationAsync( int ItemID)
         {
-            return _ClaimsRepository.DeliveryConfirmation(ItemID);
+            return await _ClaimsRepository.DeliveryConfirmationAsync(ItemID);
         }
 
         public bool RequestRefusal(int ClaimID)
@@ -102,9 +102,9 @@ namespace Business_WLRS
             return _ClaimsRepository.RequestRefusal(ClaimID);
         }
 
-       public enClaimStatus GetStatusClaimItem(int ItemID)
+       public async Task<enClaimStatus> GetStatusClaimItemAsync(int ItemID)
         {
-            return _ClaimsRepository.GetStatusClaimItem(ItemID);
+            return await _ClaimsRepository.GetStatusClaimItemAsync(ItemID);
         }
 
     }

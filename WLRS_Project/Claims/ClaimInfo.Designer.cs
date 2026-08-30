@@ -321,9 +321,9 @@
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(175)))), ((int)(((byte)(55)))));
             this.lblTitle.Location = new System.Drawing.Point(304, 9);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(208, 29);
+            this.lblTitle.Size = new System.Drawing.Size(250, 29);
             this.lblTitle.TabIndex = 55;
-            this.lblTitle.Text = "معلومات المطالب";
+            this.lblTitle.Text = "معلومات مقدم الطلب";
             // 
             // btnCloes
             // 
@@ -430,9 +430,9 @@
             this.lblHubName.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblHubName.Location = new System.Drawing.Point(15, 53);
             this.lblHubName.Name = "lblHubName";
-            this.lblHubName.Size = new System.Drawing.Size(40, 16);
+            this.lblHubName.Size = new System.Drawing.Size(53, 16);
             this.lblHubName.TabIndex = 2;
-            this.lblHubName.Text = "[???]";
+            this.lblHubName.Text = "لم تحدد";
             // 
             // label7
             // 
@@ -440,9 +440,9 @@
             this.label7.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label7.Location = new System.Drawing.Point(84, 11);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(140, 16);
+            this.label7.Size = new System.Drawing.Size(111, 16);
             this.label7.TabIndex = 1;
-            this.label7.Text = "الجهه المسلم لها الغرض";
+            this.label7.Text = "الجهة المسلم اليها";
             // 
             // ClaimInfo
             // 
@@ -462,7 +462,7 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "ClaimInfo";
-            this.Text = "معلومات المطالب";
+            this.Text = "معلومات مقدم الطلب";
             this.Load += new System.EventHandler(this.ClaimInfo_Load);
             this.guna2Panel6.ResumeLayout(false);
             this.guna2Panel6.PerformLayout();

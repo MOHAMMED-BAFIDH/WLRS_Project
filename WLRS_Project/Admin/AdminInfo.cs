@@ -27,11 +27,11 @@ namespace WLRS_Project.Admin
             this.Close();
         }
 
-        public void LoadDataHub()
+        public async void LoadDataHub()
         {
             clsTrustedHubs_BLL trustedHubs = new clsTrustedHubs_BLL();
 
-            clsTrustedHubsEntities trustedHubsEntities = trustedHubs.FindHub(_HubID);
+            clsTrustedHubsEntities trustedHubsEntities = await trustedHubs.FindHub(_HubID);
 
             lblHubID.Text = trustedHubsEntities.HubID.ToString();
             lblHubName.Text = trustedHubsEntities.HubName;

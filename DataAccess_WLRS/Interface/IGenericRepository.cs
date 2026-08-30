@@ -9,14 +9,14 @@ namespace DataAccess_WLRS.Interface
 {
     public interface IGenericRepository<T> where T : class
     {
-        DataTable GetAll();
+       Task<DataTable> GetAllAsync();
 
-        T Find(int ID);
-        bool IsExist(int ID);
+        Task<T> FindAsync(int ID);
+        Task<bool> IsExistAsync(int ID);
 
-        bool Add(T entity);
-        bool Update(T entity);
-        bool Delete(int ID);
+        Task<bool> AddAsync(T entity);
+        Task<bool> UpdateAsync(T entity);
+        Task<bool> DeleteAsync(int ID);
 
     }
 }

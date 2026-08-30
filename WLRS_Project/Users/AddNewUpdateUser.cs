@@ -57,11 +57,11 @@ namespace WLRS_Project.Users
             Mode = enMode.Update;
         }
 
-        private void LoadAllDistrict()
+        private async void LoadAllDistrict()
         {
             clsLocation_BLL Location = new clsLocation_BLL();
 
-           DataTable AllDistrict = Location.GetAllDistrict();
+           DataTable AllDistrict = await Location.GetAllDistrictAsync();
 
             foreach(DataRow row in  AllDistrict.Rows)
             {
@@ -71,12 +71,12 @@ namespace WLRS_Project.Users
             cbDistrict.SelectedIndex = 0;
         }
 
-        private void LoadDataUser()
+        private async void LoadDataUser()
         {
             this.Text = "تعديل البيانات";
             lblTitle.Text = "تعديل البيانات";
 
-            _UserEntity = _User.FindUser(_UserID);
+            _UserEntity = await _User.FindUserAsync(_UserID);
 
             txtFirstName.Text = _UserEntity.FirstName;
             txtSecondName.Text = _UserEntity.SecondName;
@@ -113,7 +113,7 @@ namespace WLRS_Project.Users
             this.Close();
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
+        private async void btnSave_Click(object sender, EventArgs e)
         {
             if(!this.ValidateChildren(ValidationConstraints.Enabled | ValidationConstraints.Visible)) { return ;}
 
@@ -132,9 +132,9 @@ namespace WLRS_Project.Users
 
                 clsLocation_BLL Location = new clsLocation_BLL();
 
-                _UserEntity.LocationID = Location.GetLocationIDByLocationName(cbDistrict.Text);
+                _UserEntity.LocationID = await Location.GetLocationIDByLocationNameAsync(cbDistrict.Text);
 
-                if (_User.SaveUser(_UserEntity))
+                if (await _User.SaveUserAsync(_UserEntity))
                 {
                     Mode = enMode.Update;
                     this.Text = "تعديل البيانات";
@@ -158,7 +158,7 @@ namespace WLRS_Project.Users
             {
                 _UserEntity.Mode = global::enMode.Update;
 
-                if (_User.SaveUser(_UserEntity))
+                if (await _User.SaveUserAsync(_UserEntity))
                 {
                     MessageBox.Show("تمت التعديل بنجاح", "تمت العملية بنجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;

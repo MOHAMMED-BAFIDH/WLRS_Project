@@ -23,11 +23,11 @@ namespace WLRS_Project.Items.List_Waiting_for_Deposit
 
         private DataTable _dtWaitingItems;
 
-        private void LoadWaitingItems()
+        private async void LoadWaitingItems()
         {
             clsItems_BLL Item = new clsItems_BLL();
 
-            _dtWaitingItems = Item.GetWaitingItems(_HubID);
+            _dtWaitingItems = await Item.GetWaitingItems(_HubID);
 
             dgvWaitingItems.DataSource = _dtWaitingItems;
 

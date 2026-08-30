@@ -14,18 +14,18 @@ namespace DataAccess_WLRS
 {
     public class ClsUsers_DAL : IUsersRepository
     {       
-       public DataTable GetAll()
+       public async Task< DataTable> GetAllAsync()
         {
             DataTable dataTable = new DataTable();
-
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select * from Users";
-
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    try
+                    string Query = @"Select * from Users";
+
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
+
                         Connection.Open();
                         using (SqlDataReader reader = Command.ExecuteReader())
                         {
@@ -35,73 +35,81 @@ namespace DataAccess_WLRS
                             }
                         }
                     }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
-                    }
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return dataTable;
         }
 
-        public clsUsersEntities Find(int UserID)
+       public async Task<clsUsersEntities> FindAsync(int UserID)
         {
             clsUsersEntities UserEntity = new clsUsersEntities();
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+
+            try
             {
-                using (SqlCommand Command = new SqlCommand("SP_FindUser", Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.CommandType = CommandType.StoredProcedure;
-
-                    Command.Parameters.AddWithValue("@UserID", UserID);
-
-                    Connection.Open();
-
-                    using (SqlDataReader Reader = Command.ExecuteReader())
+                    using (SqlCommand Command = new SqlCommand("SP_FindUser", Connection))
                     {
-                        if(Reader.Read())
+                        Command.CommandType = CommandType.StoredProcedure;
+
+                        Command.Parameters.AddWithValue("@UserID", UserID);
+
+                        Connection.Open();
+
+                        using (SqlDataReader Reader = Command.ExecuteReader())
                         {
-                            UserEntity.UserID = UserID;
+                            if (Reader.Read())
+                            {
+                                UserEntity.UserID = UserID;
 
-                            UserEntity.FirstName = Reader["FirstName"].ToString();
-                            UserEntity.SecondName = Reader["SecondName"].ToString();
-                            UserEntity.ThirdName = Reader["ThirdName"].ToString();
-                            UserEntity.LastName = Reader["LastName"].ToString();
-                            UserEntity.Phone = Reader["Phone"].ToString();
-                            UserEntity.AreaName = Reader["AreaName"].ToString();
-                            UserEntity.Password = Reader["Password"].ToString();
-                            UserEntity.CreatedAt = DateTime.Parse( Reader["CreatedAt"].ToString());
-                            UserEntity.LocationID = int.Parse(Reader["LocationID"].ToString());
+                                UserEntity.FirstName = Reader["FirstName"].ToString();
+                                UserEntity.SecondName = Reader["SecondName"].ToString();
+                                UserEntity.ThirdName = Reader["ThirdName"].ToString();
+                                UserEntity.LastName = Reader["LastName"].ToString();
+                                UserEntity.Phone = Reader["Phone"].ToString();
+                                UserEntity.AreaName = Reader["AreaName"].ToString();
+                                UserEntity.Password = Reader["Password"].ToString();
+                                UserEntity.CreatedAt = DateTime.Parse(Reader["CreatedAt"].ToString());
+                                UserEntity.LocationID = int.Parse(Reader["LocationID"].ToString());
 
-                            if (Reader["Email"] != null && Reader["Email"] != DBNull.Value)
-                                UserEntity.Email = Reader["Email"].ToString();
-                            else
-                                UserEntity.Email = null;
+                                if (Reader["Email"] != null && Reader["Email"] != DBNull.Value)
+                                    UserEntity.Email = Reader["Email"].ToString();
+                                else
+                                    UserEntity.Email = null;
+                            }
                         }
                     }
                 }
             }
-
+            catch
+            {
+                //Console.WriteLine(' ');
+            }
             return UserEntity;
         }
 
-        public clsUsersEntities IsExistUserByEmailAndPassword(string Email, string Password)
+       public clsUsersEntities IsExistUserByEmailAndPassword(string Email, string Password)
         {
             clsUsersEntities entity = new clsUsersEntities();
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select * from Users
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    string Query = @"Select * from Users
                                  Where Email = @Email and Password = @Password";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-                    Command.Parameters.AddWithValue("@Email", Email);
-                    Command.Parameters.AddWithValue("@Password", Password);
-
-                    try
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
+                        Command.Parameters.AddWithValue("@Email", Email);
+                        Command.Parameters.AddWithValue("@Password", Password);
+
                         Connection.Open();
 
                         using (SqlDataReader Reader = Command.ExecuteReader())
@@ -109,7 +117,7 @@ namespace DataAccess_WLRS
                             if (Reader.Read())
                             {
                                 entity.UserID = (int)Reader["UserID"];
-                                
+
                                 entity.FirstName = Reader["FirstName"].ToString();
                                 entity.SecondName = Reader["SecondName"].ToString();
                                 entity.ThirdName = Reader["ThirdName"].ToString();
@@ -120,7 +128,7 @@ namespace DataAccess_WLRS
                                 entity.Password = Reader["Password"].ToString();
                                 entity.CreatedAt = (DateTime)Reader["CreatedAt"];
                                 entity.LocationID = (int)Reader["LocationID"];
-                               
+
 
                                 if (Reader["Email"] != null && Reader["Email"] != DBNull.Value)
                                     entity.Email = Reader["Email"].ToString();
@@ -133,34 +141,37 @@ namespace DataAccess_WLRS
                                     entity.HubID = null;
                             }
                         }
-                    }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
-                    }
-                }
 
+
+                    }
+
+                }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return entity;
         }
 
         public clsUsersEntities IsExistUserByPhoneAndPassword(string Phone, string Password)
         {
-           clsUsersEntities entity = new clsUsersEntities();
+            clsUsersEntities entity = new clsUsersEntities();
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select * from Users
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    string Query = @"Select * from Users
                                  Where Phone  = @Phone and Password = @Password";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-
-                    Command.Parameters.AddWithValue("@Phone", Phone);
-                    Command.Parameters.AddWithValue("@Password", Password);
-
-                    try
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
+
+                        Command.Parameters.AddWithValue("@Phone", Phone);
+                        Command.Parameters.AddWithValue("@Password", Password);
+
                         Connection.Open();
 
                         using (SqlDataReader Reader = Command.ExecuteReader())
@@ -192,17 +203,17 @@ namespace DataAccess_WLRS
                             }
                         }
                     }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
-                    }
-                }
 
+                }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return entity;
         }
 
-        public bool IsExist(int ID)
+        public async Task<bool> IsExistAsync(int ID)
         {
             throw new NotImplementedException();
         }
@@ -211,18 +222,19 @@ namespace DataAccess_WLRS
         {
             bool IsExsist = false;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select 1 from Users
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    string Query = @"Select 1 from Users
                                  Where Email = @Email";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-
-                    Command.Parameters.AddWithValue("@Email", Email);
-
-                    try
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
+
+                        Command.Parameters.AddWithValue("@Email", Email);
+
+
                         Connection.Open();
 
                         object result = Command.ExecuteScalar();
@@ -232,11 +244,11 @@ namespace DataAccess_WLRS
                             IsExsist = true;
                         }
                     }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
-                    }
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return IsExsist;
         }
@@ -245,18 +257,19 @@ namespace DataAccess_WLRS
         {
             bool IsExsist = false;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select 1 from Users
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    string Query = @"Select 1 from Users
                                  Where Phone = @Phone";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-
-                    Command.Parameters.AddWithValue("@Phone", Phone);
-
-                    try
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
+
+                        Command.Parameters.AddWithValue("@Phone", Phone);
+
                         Connection.Open();
 
                         object result = Command.ExecuteScalar();
@@ -266,120 +279,139 @@ namespace DataAccess_WLRS
                             IsExsist = true;
                         }
                     }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
-                    }
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return IsExsist;
         }
 
-       public bool Add(clsUsersEntities entity)
+       public async Task<bool> AddAsync(clsUsersEntities entity)
         {
             bool Saccessfully = false;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                using (SqlCommand Command = new SqlCommand("SP_InsertUser", Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.CommandType = CommandType.StoredProcedure;
-
-                    Command.Parameters.AddWithValue("@FirstName", entity.FirstName);
-                    Command.Parameters.AddWithValue("@SecondName", entity.SecondName);
-                    Command.Parameters.AddWithValue("@ThirdName", entity.ThirdName);
-                    Command.Parameters.AddWithValue("@LastName", entity.FirstName);
-                    Command.Parameters.AddWithValue("@Phone", entity.Phone);
-                    Command.Parameters.AddWithValue("@AreaName", entity.AreaName);
-                    Command.Parameters.AddWithValue("@Password", entity.Password);
-                    Command.Parameters.AddWithValue("@LocationID", entity.LocationID);
-
-                    if(entity.Email != null && entity.Email != "")
-                        Command.Parameters.AddWithValue("@Email", entity.Email);
-                    else
-                        Command.Parameters.AddWithValue("@Email", DBNull.Value);
-
-                    Connection.Open();
-
-                    object Result = Command.ExecuteNonQuery();
-
-                    if (Result != null && Result != DBNull.Value)
+                    using (SqlCommand Command = new SqlCommand("SP_InsertUser", Connection))
                     {
-                        Saccessfully = true;
+                        Command.CommandType = CommandType.StoredProcedure;
+
+                        Command.Parameters.AddWithValue("@FirstName", entity.FirstName);
+                        Command.Parameters.AddWithValue("@SecondName", entity.SecondName);
+                        Command.Parameters.AddWithValue("@ThirdName", entity.ThirdName);
+                        Command.Parameters.AddWithValue("@LastName", entity.FirstName);
+                        Command.Parameters.AddWithValue("@Phone", entity.Phone);
+                        Command.Parameters.AddWithValue("@AreaName", entity.AreaName);
+                        Command.Parameters.AddWithValue("@Password", entity.Password);
+                        Command.Parameters.AddWithValue("@LocationID", entity.LocationID);
+
+                        if (entity.Email != null && entity.Email != "")
+                            Command.Parameters.AddWithValue("@Email", entity.Email);
+                        else
+                            Command.Parameters.AddWithValue("@Email", DBNull.Value);
+
+                        Connection.Open();
+
+                        object Result = Command.ExecuteNonQuery();
+
+                        if (Result != null && Result != DBNull.Value)
+                        {
+                            Saccessfully = true;
+                        }
                     }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return Saccessfully;
         }
 
-        public bool Update(clsUsersEntities entity)
+        public async Task<bool> UpdateAsync(clsUsersEntities entity)
         {
             bool Saccessfully = false;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                using (SqlCommand Command = new SqlCommand("SP_UpdateUser", Connection))
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.CommandType = CommandType.StoredProcedure;
-
-                    Command.Parameters.AddWithValue("@UserID", entity.UserID);
-                    Command.Parameters.AddWithValue("@FirstName", entity.FirstName);
-                    Command.Parameters.AddWithValue("@SecondName", entity.SecondName);
-                    Command.Parameters.AddWithValue("@ThirdName", entity.ThirdName);
-                    Command.Parameters.AddWithValue("@LastName", entity.LastName);
-                    Command.Parameters.AddWithValue("@Phone", entity.Phone);
-                    Command.Parameters.AddWithValue("@AreaName", entity.AreaName);
-                    Command.Parameters.AddWithValue("@Password", entity.Password);
-
-                    if (entity.Email != null && entity.Email != "")
-                        Command.Parameters.AddWithValue("@Email", entity.Email);
-                    else
-                        Command.Parameters.AddWithValue("@Email", DBNull.Value);
-
-                    Connection.Open();
-
-                    object Result = Command.ExecuteNonQuery();
-
-                    if (Result != null && Result != DBNull.Value)
+                    using (SqlCommand Command = new SqlCommand("SP_UpdateUser", Connection))
                     {
-                        Saccessfully = true;
+                        Command.CommandType = CommandType.StoredProcedure;
+
+                        Command.Parameters.AddWithValue("@UserID", entity.UserID);
+                        Command.Parameters.AddWithValue("@FirstName", entity.FirstName);
+                        Command.Parameters.AddWithValue("@SecondName", entity.SecondName);
+                        Command.Parameters.AddWithValue("@ThirdName", entity.ThirdName);
+                        Command.Parameters.AddWithValue("@LastName", entity.LastName);
+                        Command.Parameters.AddWithValue("@Phone", entity.Phone);
+                        Command.Parameters.AddWithValue("@AreaName", entity.AreaName);
+                        Command.Parameters.AddWithValue("@Password", entity.Password);
+
+                        if (entity.Email != null && entity.Email != "")
+                            Command.Parameters.AddWithValue("@Email", entity.Email);
+                        else
+                            Command.Parameters.AddWithValue("@Email", DBNull.Value);
+
+                        Connection.Open();
+
+                        object Result = Command.ExecuteNonQuery();
+
+                        if (Result != null && Result != DBNull.Value)
+                        {
+                            Saccessfully = true;
+                        }
                     }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return Saccessfully;
         }
 
-       public bool Delete(int ID)
+       public async Task<bool> DeleteAsync(int ID)
         { throw new NotImplementedException(); }
 
        public bool ChangePassword(int UserID, string Password)
         {
             bool Saccessfully = false;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Update Users
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    string Query = @"Update Users
                                  Set Password = @Password
                                  Where UserID = @UserID";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-
-                    Command.Parameters.AddWithValue("@UserID", UserID);
-                    Command.Parameters.AddWithValue("@Password", Password);
-                    Connection.Open();
-
-                    object Result = Command.ExecuteNonQuery();
-
-                    if (Result != null && Result != DBNull.Value)
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Saccessfully = true;
+
+                        Command.Parameters.AddWithValue("@UserID", UserID);
+                        Command.Parameters.AddWithValue("@Password", Password);
+                        Connection.Open();
+
+                        object Result = Command.ExecuteNonQuery();
+
+                        if (Result != null && Result != DBNull.Value)
+                        {
+                            Saccessfully = true;
+                        }
                     }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return Saccessfully;
         }
 

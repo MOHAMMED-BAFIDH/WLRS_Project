@@ -29,7 +29,7 @@ namespace WLRS_Project.Claims
            
         }
 
-        private void btnRifaaOrder_Click(object sender, EventArgs e)
+        private async void btnRifaaOrder_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren()) { return; }   
 
@@ -44,7 +44,7 @@ namespace WLRS_Project.Claims
 
             if (MessageBox.Show("هل انت  متأكد ان هذه المعلومات صحيحه", "هل انت  متأكد؟؟", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button1) == DialogResult.Yes)
             {
-                if (Claim.AddClaim(ClaimsEntities))
+                if ( await Claim.AddClaimAsync(ClaimsEntities))
                 {
                     MessageBox.Show("تم رفع الطلب", "تمت العملية", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     this.Close();

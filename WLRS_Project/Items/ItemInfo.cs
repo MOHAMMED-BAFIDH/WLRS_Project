@@ -33,12 +33,12 @@ namespace WLRS_Project.Items
             _ItemID = ItemID;
         }
 
-        private void LoadItem()
+        private async void LoadItem()
         {
             ctrlItemInfo1.LoadDataItem(_ItemID);
-            _itemsEntities = _Item.FindItem(_ItemID);
+            _itemsEntities = await _Item.FindItemAsync(_ItemID);
 
-            enClaimStatus Status = _Claim.GetStatusClaimItem(_ItemID);
+            enClaimStatus Status = await _Claim.GetStatusClaimItemAsync(_ItemID);
 
             if (_itemsEntities.ItemType == enItemType.Lost)
             {
@@ -87,9 +87,9 @@ namespace WLRS_Project.Items
                 ImageYouPost.Visible = false;
         }
 
-        private void LoadAllTrurstedHubsName()
+        private async void LoadAllTrurstedHubsName()
         {
-            DataTable AllHubsName = _Hubs.GetTrurstedHubsName();
+            DataTable AllHubsName = await _Hubs.GetTrurstedHubsName();
 
             foreach (DataRow row in AllHubsName.Rows)
             {
@@ -111,16 +111,16 @@ namespace WLRS_Project.Items
             this.Close();
         }
 
-        private void btnRequired_Click(object sender, EventArgs e)
+        private async void btnRequired_Click(object sender, EventArgs e)
         {
-            Form frm = new ClaimConfirmation(_Claim.GetClaimIDByItemID(_ItemID),_HubID);
+            Form frm = new ClaimConfirmation(await _Claim.GetClaimIDByItemIDAsync(_ItemID),_HubID);
 
             frm.ShowDialog();
 
             LoadItem();
         }
 
-        private void btnRequests_Click(object sender, EventArgs e)
+        private async void btnRequests_Click(object sender, EventArgs e)
         {
             if (_itemsEntities.ItemType == enItemType.Lost)
             {
@@ -128,12 +128,12 @@ namespace WLRS_Project.Items
                 {
                     clsClaimsEntities claimsEntities = new clsClaimsEntities();
 
-                    claimsEntities.ClaimID = _Claim.GetClaimIDByItemID(_ItemID);
+                    claimsEntities.ClaimID = await _Claim.GetClaimIDByItemIDAsync(_ItemID);
                     claimsEntities.ClaimerDetails = _itemsEntities.GeneralDescription.Trim();
                     claimsEntities.ItemID = _ItemID;
                     claimsEntities.FinderUserID = (int)clsGeneralUser.CurrentUser.UserID;
 
-                    if (_Claim.DeliveryOfTheLost(claimsEntities, _HubID))
+                    if (await _Claim.DeliveryOfTheLostAsync(claimsEntities, _HubID))
                     {
                         MessageBox.Show($"سيتم تسليم الغرض الى {cbHubName.Text}", "تمت العملية", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
@@ -156,11 +156,11 @@ namespace WLRS_Project.Items
             LoadItem();
         }
 
-        private void cbHubName_SelectedIndexChanged(object sender, EventArgs e)
+        private async void cbHubName_SelectedIndexChanged(object sender, EventArgs e)
         {
             string HubName = cbHubName.Text;
 
-          _HubID = _Hubs.GetHubIDByHubName(HubName);
+          _HubID = await _Hubs.GetHubIDByHubName(HubName);
         }
     }
 }

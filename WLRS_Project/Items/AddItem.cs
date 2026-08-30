@@ -42,7 +42,7 @@ namespace WLRS_Project.Items
             _ItemID = ItemID;
         }
 
-        private void btnPost_Click(object sender, EventArgs e)
+        private async void btnPost_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())
             { return; }
@@ -54,10 +54,10 @@ namespace WLRS_Project.Items
             _ItemsEntities.IncidentDate = DTPIncidenDate.Value;
 
             clsLocation_BLL Location = new clsLocation_BLL();
-            _ItemsEntities.LocationID =  (int)Location.GetLocationIDByLocationName(cbDistrict.Text);
+            _ItemsEntities.LocationID =   (int)await Location.GetLocationIDByLocationNameAsync(cbDistrict.Text);
 
             clsCategories_BLL Category = new clsCategories_BLL();
-            _ItemsEntities.CategoryID = Category.GetCategoryIDByCategoryName(cbCategory.Text);
+            _ItemsEntities.CategoryID = await Category.GetCategoryIDByCategoryNameAsync(cbCategory.Text);
              
             if(Mode == enMode.AddNew)
                 _ItemsEntities.Mode = global::enMode.AddNew;
@@ -67,7 +67,7 @@ namespace WLRS_Project.Items
             if (Mode == enMode.AddNew)
             {
                
-                if(_Itemis.SaveItem(_ItemsEntities))
+                if(await _Itemis.SaveItemAsync(_ItemsEntities))
                 {
 
                     Mode = enMode.Update;
@@ -85,7 +85,7 @@ namespace WLRS_Project.Items
             }
             else if (Mode == enMode.Update)
             {
-                if (_Itemis.SaveItem( _ItemsEntities))
+                if (await _Itemis.SaveItemAsync( _ItemsEntities))
                 {
                     DTPIncidenDate.Enabled = false;
 
@@ -97,11 +97,11 @@ namespace WLRS_Project.Items
             }
         }
 
-        private void LoadAllDistrict()
+        private async void LoadAllDistrict()
         {
             clsLocation_BLL Location = new clsLocation_BLL();
 
-            DataTable AllDistrict = Location.GetAllDistrict();
+            DataTable AllDistrict = await Location.GetAllDistrictAsync();
 
             foreach (DataRow row in AllDistrict.Rows)
             {
@@ -111,11 +111,11 @@ namespace WLRS_Project.Items
             cbDistrict.SelectedIndex = 0;
         }
 
-        private void LoadAllCategoryName()
+        private async void LoadAllCategoryName()
         {
             clsCategories_BLL Category = new clsCategories_BLL();
 
-            DataTable AllCategoryName = Category.GatAllCategoryName();
+            DataTable AllCategoryName = await Category.GatAllCategoryNameAsync();
 
             foreach (DataRow row in AllCategoryName.Rows)
             {
@@ -125,9 +125,9 @@ namespace WLRS_Project.Items
             cbCategory.SelectedIndex = 0;
         }
 
-        private void LoadDataItem()
+        private async void LoadDataItem()
         {
-            _ItemsEntities = _Itemis.FindItem((int)_ItemID);
+            _ItemsEntities =await _Itemis.FindItemAsync((int)_ItemID);
 
 
             txtPostTitle.Text= _ItemsEntities.Title;

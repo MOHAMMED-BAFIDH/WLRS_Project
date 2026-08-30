@@ -14,146 +14,161 @@ namespace DataAccess_WLRS.Repositories
 {
     public class clsCategories_DAL : ICategoriesRepository
     {
-        public bool Add(clsCategoriesEntities entity)
+        public async Task<bool> AddAsync(clsCategoriesEntities entity)
         {
             throw new NotImplementedException();
         }
 
-        public bool Delete(int ID)
+        public async Task<bool> DeleteAsync(int ID)
         {
             throw new NotImplementedException();
         }
 
-        public clsCategoriesEntities Find(int CategoryID)
+        public async Task<clsCategoriesEntities> FindAsync(int CategoryID)
         {
             clsCategoriesEntities CategoryEntities = new clsCategoriesEntities();
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
 
-                string Query = @"Select * From Categories Where CategoryID = @CategoryID";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
 
-                    Command.Parameters.AddWithValue("@CategoryID", CategoryID);
+                    string Query = @"Select * From Categories Where CategoryID = @CategoryID";
 
-                    Connection.Open();
-
-                    using (SqlDataReader Reader = Command.ExecuteReader())
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        if (Reader.Read())
+
+                        Command.Parameters.AddWithValue("@CategoryID", CategoryID);
+
+                        Connection.Open();
+
+                        using (SqlDataReader Reader = Command.ExecuteReader())
                         {
-                            CategoryEntities.CategoryID = CategoryID;
-                            CategoryEntities.CategoryName = Reader["CategoryName"].ToString();
-                            CategoryEntities.Description = Reader["Description"].ToString();
+                            if (Reader.Read())
+                            {
+                                CategoryEntities.CategoryID = CategoryID;
+                                CategoryEntities.CategoryName = Reader["CategoryName"].ToString();
+                                CategoryEntities.Description = Reader["Description"].ToString();
+                            }
+                            else
+                                CategoryEntities = null;
                         }
-                        else
-                            CategoryEntities = null;
                     }
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return CategoryEntities;
         }
 
-        public DataTable GetAll()
+        public async Task<DataTable> GetAllAsync()
         {
             DataTable dataTable = new DataTable();
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select CategoryName from Categories";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    try
+                    string Query = @"Select CategoryName from Categories";
+
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Connection.Open();
-                        using (SqlDataReader reader = Command.ExecuteReader())
-                        {
-                            if (reader.HasRows)
+                            Connection.Open();
+                            using (SqlDataReader reader = Command.ExecuteReader())
                             {
-                                dataTable.Load(reader);
+                                if (reader.HasRows)
+                                {
+                                    dataTable.Load(reader);
+                                }
                             }
-                        }
-                    }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
                     }
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return dataTable;
         }
 
-        public int? GetCategoryIDByCategoryName(string CategoryName)
+        public async Task<int?> GetCategoryIDByCategoryNameAsync(string CategoryName)
         {
             int? CategoryID = null;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select CategoryID from Categories
+
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    string Query = @"Select CategoryID from Categories
                                  Where  CategoryName= @CategoryName";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-                    Command.Parameters.AddWithValue("@CategoryName", CategoryName);
-
-                    try
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Connection.Open();
+                        Command.Parameters.AddWithValue("@CategoryName", CategoryName);
 
-                        object Result = Command.ExecuteScalar();
+                            Connection.Open();
 
-                        if (Result != null && Result != DBNull.Value)
-                            CategoryID =int.Parse( Result.ToString());
-                    }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
+                            object Result = Command.ExecuteScalar();
+
+                            if (Result != null && Result != DBNull.Value)
+                                CategoryID = int.Parse(Result.ToString());
                     }
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return CategoryID;
         }
 
-        public string GetCategoryNameByCategoryID(int CategoryID )
+        public async Task<string> GetCategoryNameByCategoryIDAsync(int CategoryID )
         {
             string CategoryName = string.Empty;
-            
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+
+            try
             {
-                string Query = @"Select CategoryName from Categories
+
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    string Query = @"Select CategoryName from Categories
                                  Where  CategoryID= @CategoryID";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-                    Command.Parameters.AddWithValue("@CategoryID", CategoryID);
-
-                    try
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Connection.Open();
+                        Command.Parameters.AddWithValue("@CategoryID", CategoryID);
 
-                        object Result = Command.ExecuteScalar();
+                            Connection.Open();
 
-                        if (Result != null && Result != DBNull.Value)
-                            CategoryName = Result.ToString();
-                    }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
+                            object Result = Command.ExecuteScalar();
+
+                            if (Result != null && Result != DBNull.Value)
+                                CategoryName = Result.ToString();
                     }
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return CategoryName;
         }
 
-        public bool IsExist(int ID)
+        public async Task<bool> IsExistAsync(int ID)
         {
             throw new NotImplementedException();
         }
 
-        public bool Update(clsCategoriesEntities entity)
+        public async Task<bool> UpdateAsync(clsCategoriesEntities entity)
         {
             throw new NotImplementedException();
         }

@@ -10,21 +10,21 @@ namespace DataAccess_WLRS.Interface
 {
     public interface IClaimsRepository : IGenericRepository<clsClaimsEntities>
     {
-        DataTable GetAllClaimsByUserID(int UserID);
+         Task<DataTable> GetAllClaimsByUserIDAsync(int UserID);
 
-        enClaimStatus GetStatusClaimItem(int ItemID);
+         Task<enClaimStatus> GetStatusClaimItemAsync(int ItemID);
 
-        bool IsExistUserInClaim(int UserID);
+        Task<bool> IsExistUserInClaimAsync(int UserID);
 
-        bool IsRequiredByItemIDandOwnerUserID(int ItemID,int OwnerUserID);
+        Task<bool> IsRequiredByItemIDandOwnerUserIDAsync(int ItemID,int OwnerUserID);
         bool IsAccptableByItemID(int ItemID, int UserID);
         bool OnDeliveryByItemID(int ItemID, int UserID);
-        int GetClaimIDByItemID(int ItemID);
-        bool DeliveryOfTheLost(clsClaimsEntities entity, int HubID);
-        bool DeliveryConfirmation(int ItemID);
+        Task<int> GetClaimIDByItemIDAsync(int ItemID);
+        Task<bool> DeliveryOfTheLostAsync(clsClaimsEntities entity, int HubID);
+        Task<bool> DeliveryConfirmationAsync(int ItemID);
         bool RequestRefusal(int ClaimID);
 
-        bool DeliveryDone(int ClaimID);
+        Task<bool> DeliveryDoneAsync(int ClaimID);
 
         string SendGmail(int ItemID);
 

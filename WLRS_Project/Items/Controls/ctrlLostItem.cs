@@ -95,21 +95,21 @@ namespace WLRS_Project.Items.Controls
 
         public event de_DataLoadItems OnDataLoadItems;
 
-        private void CheckUser(int UserID)
+        private async void CheckUser(int UserID)
         {
             ImageYouPost.Visible = (clsGeneralUser.CurrentUser.UserID == UserID);
         }
 
-        private void CheckRequiredByItemID(int UserID, enItemType ItemType)
+        private async void CheckRequiredByItemID(int UserID, enItemType ItemType)
         {
             clsClaim_BLL Claim = new clsClaim_BLL();           
 
-            enClaimStatus status = Claim.GetStatusClaimItem(ItemID);
+            enClaimStatus status = await Claim.GetStatusClaimItemAsync(ItemID);
 
             if (status == enClaimStatus.Unacceptable)
             {
 
-                if(Claim.IsRequiredByItemIDandOwnerUserID(ItemID, (int)clsGeneralUser.CurrentUser.UserID))
+                if(await Claim.IsRequiredByItemIDandOwnerUserIDAsync(ItemID, (int)clsGeneralUser.CurrentUser.UserID))
                { 
                     lblTitle.Text = "تم رفضك؟";
                     this.Enabled = false;
@@ -119,21 +119,19 @@ namespace WLRS_Project.Items.Controls
             }
 
             if (ItemType == enItemType.Lost )
-                lblTitle.Text = "مفقود";
+                lblTitle.Text = "بلاغ مفقود";
             else
             {
-                lblTitle.Text = "محصول عليه";
+                lblTitle.Text = "تم العثور عليه";
                 if (_ItemsEntities.Status == enItemStatus.Punlished && status == enClaimStatus.None || status == enClaimStatus.Unacceptable)
                     return;
             }
-            int OwnerUserID = Claim.FindClaim(Claim.GetClaimIDByItemID(ItemID)).OwnerUserID;
+            int OwnerUserID = ( await Claim.FindClaimAsync(await Claim.GetClaimIDByItemIDAsync(ItemID))).OwnerUserID;
+
           
             if (_ItemsEntities.Status == enItemStatus.PendingDeposit)
             {
                 lblTitle.Text = "قيد التسليم";
-
-                //if (OwnerUserID == clsGeneralUser.CurrentUser.UserID)
-                //    return;
 
                 if (clsGeneralUser.CurrentUser.UserID != UserID)
                     this.Enabled = false;
@@ -154,12 +152,12 @@ namespace WLRS_Project.Items.Controls
             }
         }
 
-        public void LoadItemData(DataRow row)
+        public async void LoadItemData(DataRow row)
         {
             this.Visible = true;
             ItemID = (int)row["ItemID"];
 
-            _ItemsEntities = _item.FindItem(ItemID);
+            _ItemsEntities = await _item.FindItemAsync(ItemID);
             int UserID = (int)row["UserID"];
 
             CheckRequiredByItemID(UserID, (enItemType)row["ItemType"]);
@@ -181,6 +179,11 @@ namespace WLRS_Project.Items.Controls
         }
 
         private void btnTitlePost_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
         {
 
         }

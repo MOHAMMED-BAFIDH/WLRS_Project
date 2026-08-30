@@ -14,175 +14,215 @@ namespace DataAccess_WLRS.Repositories
 {
     public class clsClaim_DAL : IClaimsRepository
     {
-        bool IGenericRepository<clsClaimsEntities>.Add(clsClaimsEntities entity)
+        async Task<bool> IGenericRepository<clsClaimsEntities>.AddAsync(clsClaimsEntities entity)
         {
             bool Saccessfully = false;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                using (SqlCommand Command = new SqlCommand("SP_InsertClaim", Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.CommandType = CommandType.StoredProcedure;
-
-                    Command.Parameters.AddWithValue("@ClaimerDetails", entity.ClaimerDetails);
-                    Command.Parameters.AddWithValue("@OwnerUserID", entity.OwnerUserID);
-                    Command.Parameters.AddWithValue("@ItemID", entity.ItemID);
-
-                    if(entity.FinderUserID != null && entity.FinderUserID >0)
+                    using (SqlCommand Command = new SqlCommand("SP_InsertClaim", Connection))
                     {
-                        Command.Parameters.AddWithValue("@FinderUserID", entity.FinderUserID);
-                    }
-                    else
-                        Command.Parameters.AddWithValue("@FinderUserID", DBNull.Value);
+                        Command.CommandType = CommandType.StoredProcedure;
 
-                    SqlParameter OutputParam = new SqlParameter("@NewID", SqlDbType.Int)
-                    {
-                        Direction = ParameterDirection.Output
-                    };
-                    Command.Parameters.Add(OutputParam);
+                        Command.Parameters.AddWithValue("@ClaimerDetails", entity.ClaimerDetails);
+                        Command.Parameters.AddWithValue("@OwnerUserID", entity.OwnerUserID);
+                        Command.Parameters.AddWithValue("@ItemID", entity.ItemID);
 
-                    Connection.Open();
+                        if (entity.FinderUserID != null && entity.FinderUserID > 0)
+                        {
+                            Command.Parameters.AddWithValue("@FinderUserID", entity.FinderUserID);
+                        }
+                        else
+                            Command.Parameters.AddWithValue("@FinderUserID", DBNull.Value);
 
-                    object Result = Command.ExecuteNonQuery();
+                        SqlParameter OutputParam = new SqlParameter("@NewID", SqlDbType.Int)
+                        {
+                            Direction = ParameterDirection.Output
+                        };
+                        Command.Parameters.Add(OutputParam);
 
-                    if (Result != null && Result != DBNull.Value)
-                    {
-                        entity.ClaimID = Convert.ToInt32(OutputParam.Value);
+                        Connection.Open();
 
-                        Saccessfully = true;
+                        object Result = Command.ExecuteNonQuery();
+
+                        if (Result != null && Result != DBNull.Value)
+                        {
+                            entity.ClaimID = Convert.ToInt32(OutputParam.Value);
+
+                            Saccessfully = true;
+                        }
                     }
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return Saccessfully;
         }
 
-        bool IGenericRepository<clsClaimsEntities>.Delete(int ID)
+        async Task<bool> IGenericRepository<clsClaimsEntities>.DeleteAsync(int ID)
         {
             throw new NotImplementedException();
         }
 
-        clsClaimsEntities IGenericRepository<clsClaimsEntities>.Find(int ClaimID)
+        async Task<clsClaimsEntities> IGenericRepository<clsClaimsEntities>.FindAsync(int ClaimID)
         {
             clsClaimsEntities ClaimEntities = new clsClaimsEntities();
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
 
-                string Query = @"Select * from Claims Where ClaimID = @ClaimID";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
 
-                    Command.Parameters.AddWithValue("@ClaimID", ClaimID);
+                    string Query = @"Select * from Claims Where ClaimID = @ClaimID";
 
-                    Connection.Open();
-
-                    using (SqlDataReader Reader = Command.ExecuteReader())
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        if (Reader.Read())
+
+                        Command.Parameters.AddWithValue("@ClaimID", ClaimID);
+
+                        Connection.Open();
+
+                        using (SqlDataReader Reader = Command.ExecuteReader())
                         {
-                            ClaimEntities.ClaimID = ClaimID;
-                            ClaimEntities.ClaimerDetails = Reader["ClaimerDetails"].ToString();
-                            ClaimEntities.ClaimCode = Reader["ClaimCode"].ToString();
-                            ClaimEntities.Date = (DateTime)Reader["Date"];
-                            ClaimEntities.Status = (enClaimStatus)Reader["Status"];
-                            ClaimEntities.OwnerUserID = (int)Reader["OwnerUserID"];                            
-                            ClaimEntities.ItemID = (int)Reader["ItemID"];
+                            if (Reader.Read())
+                            {
+                                ClaimEntities.ClaimID = ClaimID;
+                                ClaimEntities.ClaimerDetails = Reader["ClaimerDetails"].ToString();
+                                ClaimEntities.ClaimCode = Reader["ClaimCode"].ToString();
+                                ClaimEntities.Date = (DateTime)Reader["Date"];
+                                ClaimEntities.Status = (enClaimStatus)Reader["Status"];
+                                ClaimEntities.OwnerUserID = (int)Reader["OwnerUserID"];
+                                ClaimEntities.ItemID = (int)Reader["ItemID"];
 
-                            if (Reader["FinderUserID"] != DBNull.Value)
-                                ClaimEntities.FinderUserID = (int)Reader["FinderUserID"];
+                                if (Reader["FinderUserID"] != DBNull.Value)
+                                    ClaimEntities.FinderUserID = (int)Reader["FinderUserID"];
+                                else
+                                    ClaimEntities.FinderUserID = null;
+
+
+                            }
                             else
-                                ClaimEntities.FinderUserID = null;
-
-
+                                ClaimEntities = null;
                         }
-                        else
-                            ClaimEntities = null;
                     }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return ClaimEntities;
         }
 
-        bool IClaimsRepository.DeliveryOfTheLost(clsClaimsEntities entity, int HubID)
+        async Task<bool> IClaimsRepository.DeliveryOfTheLostAsync(clsClaimsEntities entity, int HubID)
         {
             bool Saccessfully = false;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                using (SqlCommand Command = new SqlCommand("SP_ConfirmClaim", Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.CommandType = CommandType.StoredProcedure;
-
-                    Command.Parameters.AddWithValue("@ClaimID", entity.ClaimID);
-                    Command.Parameters.AddWithValue("@ItemID", entity.ItemID);
-                    Command.Parameters.AddWithValue("@FinderUserID", entity.FinderUserID);
-                    Command.Parameters.AddWithValue("@HubID", HubID);
-
-                    Connection.Open();
-
-                    object Result = Command.ExecuteNonQuery();
-
-                    if (Result != null && Result != DBNull.Value)
-                    {                       
-                        Saccessfully = true;
-                    }
-                }
-            }
-            return Saccessfully;
-        }
-
-        public bool DeliveryConfirmation(int ItemID)
-        {
-            bool Saccessfully = false;
-
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
-            {
-                using (SqlCommand Command = new SqlCommand("SP_DeliveryConfirmation", Connection))
-                {
-                    Command.CommandType = CommandType.StoredProcedure;
-
-                    Command.Parameters.AddWithValue("@ItemID", ItemID);
-
-                    Connection.Open();
-
-                    object Result = Command.ExecuteNonQuery();
-
-                    if (Result != null && Result != DBNull.Value)
+                    using (SqlCommand Command = new SqlCommand("SP_ConfirmClaim", Connection))
                     {
-                        Saccessfully = true;
+                        Command.CommandType = CommandType.StoredProcedure;
+
+                        Command.Parameters.AddWithValue("@ClaimID", entity.ClaimID);
+                        Command.Parameters.AddWithValue("@ItemID", entity.ItemID);
+                        Command.Parameters.AddWithValue("@FinderUserID", entity.FinderUserID);
+                        Command.Parameters.AddWithValue("@HubID", HubID);
+
+                        Connection.Open();
+
+                        object Result = Command.ExecuteNonQuery();
+
+                        if (Result != null && Result != DBNull.Value)
+                        {
+                            Saccessfully = true;
+                        }
                     }
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return Saccessfully;
         }
 
-        public bool DeliveryDone(int ClaimID)
+        public async Task<bool> DeliveryConfirmationAsync(int ItemID)
         {
             bool Saccessfully = false;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Update Items 
+
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    using (SqlCommand Command = new SqlCommand("SP_DeliveryConfirmation", Connection))
+                    {
+                        Command.CommandType = CommandType.StoredProcedure;
+
+                        Command.Parameters.AddWithValue("@ItemID", ItemID);
+
+                        Connection.Open();
+
+                        object Result = Command.ExecuteNonQuery();
+
+                        if (Result != null && Result != DBNull.Value)
+                        {
+                            Saccessfully = true;
+                        }
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
+            return Saccessfully;
+        }
+
+        public async Task<bool> DeliveryDoneAsync(int ClaimID)
+        {
+            bool Saccessfully = false;
+
+            try
+            {
+
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    string Query = @"Update Items 
                                  Set Status = 4
                                  Where ItemID  = (
                                  Select ItemID from Claims Where ClaimID = @ClaimID)";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-
-                    Command.Parameters.AddWithValue("@ClaimID", ClaimID);
-
-                    Connection.Open();
-
-                    object Result = Command.ExecuteNonQuery();
-
-                    if (Result != null && Result != DBNull.Value)
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Saccessfully = true;
+
+                        Command.Parameters.AddWithValue("@ClaimID", ClaimID);
+
+                        Connection.Open();
+
+                        object Result = Command.ExecuteNonQuery();
+
+                        if (Result != null && Result != DBNull.Value)
+                        {
+                            Saccessfully = true;
+                        }
                     }
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return Saccessfully;
         }
@@ -191,27 +231,35 @@ namespace DataAccess_WLRS.Repositories
         {
             bool Saccessfully = false;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
 
-                string Query = @"Update Claims
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+
+                    string Query = @"Update Claims
                                  set Status = 3
                                  where ClaimID = @ClaimID";
 
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-                    Command.Parameters.AddWithValue("@ClaimID", ClaimID);
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
+                    {
+                        Command.Parameters.AddWithValue("@ClaimID", ClaimID);
 
-                    Connection.Open();
+                        Connection.Open();
 
-                    object Result = Command.ExecuteNonQuery();
+                        object Result = Command.ExecuteNonQuery();
 
-                    if(Result != null && Result != DBNull.Value)
-                        Saccessfully = true;
+                        if (Result != null && Result != DBNull.Value)
+                            Saccessfully = true;
+                    }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return Saccessfully;
         }
 
@@ -248,78 +296,85 @@ namespace DataAccess_WLRS.Repositories
             return Gmail;
         }
 
-        DataTable IGenericRepository<clsClaimsEntities>.GetAll()
+        async Task<DataTable> IGenericRepository<clsClaimsEntities>.GetAllAsync()
         {
             throw new NotImplementedException();
         }
 
-        public DataTable GetAllClaimsByUserID(int UserID)
+        public async Task<DataTable> GetAllClaimsByUserIDAsync(int UserID)
         {
 
             DataTable Claims = new DataTable();
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
 
-                using (SqlCommand Command = new SqlCommand("SP_GetAllClaimsByUserID", Connection))
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.CommandType = CommandType.StoredProcedure;
 
-                    Command.Parameters.AddWithValue("@UserID", UserID);
-
-                    Connection.Open();
-
-                    using (SqlDataReader Reader = Command.ExecuteReader())
+                    using (SqlCommand Command = new SqlCommand("SP_GetAllClaimsByUserID", Connection))
                     {
-                        if (Reader.HasRows)
+                        Command.CommandType = CommandType.StoredProcedure;
+
+                        Command.Parameters.AddWithValue("@UserID", UserID);
+
+                        Connection.Open();
+
+                        using (SqlDataReader Reader = Command.ExecuteReader())
                         {
-                            Claims.Load(Reader);
+                            if (Reader.HasRows)
+                            {
+                                Claims.Load(Reader);
+                            }
                         }
                     }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return Claims;
         }
 
-        bool IGenericRepository<clsClaimsEntities>.IsExist(int ClaimID)
+        async Task<bool> IGenericRepository<clsClaimsEntities>.IsExistAsync(int ClaimID)
         {
             throw new NotImplementedException();
         }
 
-        public bool IsExistUserInClaim(int OwnerUserID)
+        public async Task<bool> IsExistUserInClaimAsync(int OwnerUserID)
         {
             bool IsFound = false;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-
-                string Query = @"Select Found = 1 from Claims Where OwnerUserID = @OwnerUserID and Status != 3";
-
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.Parameters.AddWithValue("@OwnerUserID", OwnerUserID);
 
-                    try
+                    string Query = @"Select Found = 1 from Claims Where OwnerUserID = @OwnerUserID and Status != 3";
+
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Connection.Open();
+                        Command.Parameters.AddWithValue("@OwnerUserID", OwnerUserID);
 
-                        object Result = Command.ExecuteScalar();
+                            Connection.Open();
 
-                        if (Result != null && Result != DBNull.Value)
-                            IsFound = true;
-                    }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
+                            object Result = Command.ExecuteScalar();
+
+                            if (Result != null && Result != DBNull.Value)
+                                IsFound = true;
                     }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return IsFound;
         }
 
-        bool IGenericRepository<clsClaimsEntities>.Update(clsClaimsEntities entity)
+        async Task<bool> IGenericRepository<clsClaimsEntities>.UpdateAsync(clsClaimsEntities entity)
         {
             throw new NotImplementedException();
         }
@@ -328,32 +383,32 @@ namespace DataAccess_WLRS.Repositories
         {
             bool IsFound = false;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
 
-                string Query = @"Select Found = 1 from Claims Where ItemID = @ItemID and OwnerUserID = @OwnerUserID and Status =  2";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.Parameters.AddWithValue("@ItemID", ItemID);
-                    Command.Parameters.AddWithValue("@OwnerUserID", OwnerUserID);
 
-                    try
+                    string Query = @"Select Found = 1 from Claims Where ItemID = @ItemID and OwnerUserID = @OwnerUserID and Status =  2";
+
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Connection.Open();
+                        Command.Parameters.AddWithValue("@ItemID", ItemID);
+                        Command.Parameters.AddWithValue("@OwnerUserID", OwnerUserID);
+                            Connection.Open();
 
-                        object Result = Command.ExecuteScalar();
+                            object Result = Command.ExecuteScalar();
 
-                        if (Result != null && Result != DBNull.Value)
-                            IsFound = true;
-                    }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
+                            if (Result != null && Result != DBNull.Value)
+                                IsFound = true;
                     }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return IsFound;
         }
 
@@ -361,18 +416,18 @@ namespace DataAccess_WLRS.Repositories
         {
             bool IsFound = false;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-
-                string Query = @"Select Found = 1 from Claims Where ItemID = @ItemID and OwnerUserID = @OwnerUserID and Status =  1";
-
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.Parameters.AddWithValue("@ItemID", ItemID);
-                    Command.Parameters.AddWithValue("@OwnerUserID", OwnerUserID);
 
-                    try
+                    string Query = @"Select Found = 1 from Claims Where ItemID = @ItemID and OwnerUserID = @OwnerUserID and Status =  1";
+
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
+                        Command.Parameters.AddWithValue("@ItemID", ItemID);
+                        Command.Parameters.AddWithValue("@OwnerUserID", OwnerUserID);
+
                         Connection.Open();
 
                         object Result = Command.ExecuteScalar();
@@ -380,107 +435,108 @@ namespace DataAccess_WLRS.Repositories
                         if (Result != null && Result != DBNull.Value)
                             IsFound = true;
                     }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
-                    }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return IsFound;
         }
 
-        bool IClaimsRepository.IsRequiredByItemIDandOwnerUserID(int ItemID,int OwnerUserID)
+        async Task<bool> IClaimsRepository.IsRequiredByItemIDandOwnerUserIDAsync(int ItemID,int OwnerUserID)
         {
             bool IsFound = false;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                
-                string Query = @"Select Found = 1 from Claims Where ItemID = @ItemID and OwnerUserID = @OwnerUserID and Status =  3";
-
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.Parameters.AddWithValue("@ItemID", ItemID);
-                    Command.Parameters.AddWithValue("@OwnerUserID", OwnerUserID);
 
-                    try
+                    string Query = @"Select Found = 1 from Claims Where ItemID = @ItemID and OwnerUserID = @OwnerUserID and Status =  3";
+
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Connection.Open();
+                        Command.Parameters.AddWithValue("@ItemID", ItemID);
+                        Command.Parameters.AddWithValue("@OwnerUserID", OwnerUserID);
 
-                        object Result = Command.ExecuteScalar();
+                            Connection.Open();
 
-                        if (Result != null && Result != DBNull.Value)
-                            IsFound = true;
-                    }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
+                            object Result = Command.ExecuteScalar();
+
+                            if (Result != null && Result != DBNull.Value)
+                                IsFound = true;
                     }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return IsFound;
         }
 
-        int IClaimsRepository.GetClaimIDByItemID(int ItemID)
+        async Task<int> IClaimsRepository.GetClaimIDByItemIDAsync(int ItemID)
         {
             int? ClaimID = null;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select ClaimID from Claims Where ItemID = @ItemID and Status != 3";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.Parameters.AddWithValue("@ItemID", ItemID);
+                    string Query = @"Select ClaimID from Claims Where ItemID = @ItemID and Status != 3";
 
-                    try
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Connection.Open();
+                        Command.Parameters.AddWithValue("@ItemID", ItemID);
 
-                        object Result = Command.ExecuteScalar();
+                            Connection.Open();
 
-                        if (Result != null && Result != DBNull.Value)
-                            ClaimID = (int)Result;
-                    }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
+                            object Result = Command.ExecuteScalar();
+
+                            if (Result != null && Result != DBNull.Value)
+                                ClaimID = (int)Result;
                     }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return (int)ClaimID;
         }
 
-       public enClaimStatus GetStatusClaimItem(int ItemID)
+       public async Task<enClaimStatus> GetStatusClaimItemAsync(int ItemID)
         {
             enClaimStatus Status = enClaimStatus.None;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select Top 1 Status from Claims Where ItemID = @ItemID
+
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    string Query = @"Select Top 1 Status from Claims Where ItemID = @ItemID
                                  Order By Date Desc ";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-                    Command.Parameters.AddWithValue("@ItemID", ItemID);
-
-                    try
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Connection.Open();
+                        Command.Parameters.AddWithValue("@ItemID", ItemID);
 
-                        object Result = Command.ExecuteScalar();
+                            Connection.Open();
 
-                        if (Result != null && Result != DBNull.Value)
-                            Status = (enClaimStatus)Result;
-                    }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
+                            object Result = Command.ExecuteScalar();
+
+                            if (Result != null && Result != DBNull.Value)
+                                Status = (enClaimStatus)Result;
                     }
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return Status;
         }

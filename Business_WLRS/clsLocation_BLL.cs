@@ -26,24 +26,24 @@ namespace Business_WLRS
             _LocationRepository = LocationRepository;
         }
 
-        public  DataTable GetAllDistrict()
+        public  Task<DataTable> GetAllDistrictAsync()
         {
-            return _LocationRepository.GetAllDistrict();
+            return _LocationRepository.GetAllDistrictAsync();
         }
 
-        public clsLocationEntities FindLocatio(int LocationID)
+        public async Task<clsLocationEntities> FindLocatioAsync(int LocationID)
         {
-            return _LocationRepository.Find(LocationID);
+            return await _LocationRepository.FindAsync(LocationID);
         }
 
-        public int? GetLocationIDByLocationName(string locationName)
+        public async Task<int?> GetLocationIDByLocationNameAsync(string locationName)
         {
-            return _LocationRepository.GetLocationIDByLocationName(locationName);
+            return await _LocationRepository.GetLocationIDByLocationNameAsync(locationName);
         }
 
-        public string GetLocationNameByLocationID(int LocationID)
+        public async Task<string> GetLocationNameByLocationIDAsync(int LocationID)
         {
-            return _LocationRepository.GetLocationNameByLocationID(LocationID);
+            return await _LocationRepository.GetLocationNameByLocationIDAsync(LocationID);
         }
 
     }

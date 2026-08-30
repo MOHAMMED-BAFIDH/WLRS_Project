@@ -30,72 +30,72 @@
         {
             this.guna2Panel6 = new Guna.UI2.WinForms.Guna2Panel();
             this.PlCodeNumber = new Guna.UI2.WinForms.Guna2Panel();
+            this.pbCopy = new Guna.UI2.WinForms.Guna2CirclePictureBox();
             this.lblCodeNumber = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.llblEditInfo = new System.Windows.Forms.LinkLabel();
             this.guna2Panel11 = new Guna.UI2.WinForms.Guna2Panel();
+            this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.lblStatus = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
             this.guna2Panel10 = new Guna.UI2.WinForms.Guna2Panel();
+            this.pictureBox8 = new System.Windows.Forms.PictureBox();
             this.lblDistrict = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.guna2Panel9 = new Guna.UI2.WinForms.Guna2Panel();
+            this.pictureBox9 = new System.Windows.Forms.PictureBox();
             this.lblHub = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.guna2Panel8 = new Guna.UI2.WinForms.Guna2Panel();
+            this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.lblCategory = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
             this.guna2Panel7 = new Guna.UI2.WinForms.Guna2Panel();
+            this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.lblCreatedAt = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.guna2Panel5 = new Guna.UI2.WinForms.Guna2Panel();
+            this.pictureBox7 = new System.Windows.Forms.PictureBox();
             this.lblIncidentDate = new System.Windows.Forms.Label();
             this.lblTitleDate = new System.Windows.Forms.Label();
             this.guna2Panel4 = new Guna.UI2.WinForms.Guna2Panel();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.lblItemTitle = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.guna2Panel3 = new Guna.UI2.WinForms.Guna2Panel();
+            this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.txtDescription = new Guna.UI2.WinForms.Guna2TextBox();
             this.label4 = new System.Windows.Forms.Label();
             this.guna2Panel2 = new Guna.UI2.WinForms.Guna2Panel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.lblItemType = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
+            this.ImageItem = new System.Windows.Forms.PictureBox();
             this.lblItemID = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.pbCopy = new Guna.UI2.WinForms.Guna2CirclePictureBox();
-            this.pictureBox3 = new System.Windows.Forms.PictureBox();
-            this.pictureBox8 = new System.Windows.Forms.PictureBox();
-            this.pictureBox9 = new System.Windows.Forms.PictureBox();
-            this.pictureBox5 = new System.Windows.Forms.PictureBox();
-            this.pictureBox6 = new System.Windows.Forms.PictureBox();
-            this.pictureBox7 = new System.Windows.Forms.PictureBox();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.pictureBox4 = new System.Windows.Forms.PictureBox();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.ImageItem = new System.Windows.Forms.PictureBox();
             this.guna2Panel6.SuspendLayout();
             this.PlCodeNumber.SuspendLayout();
-            this.guna2Panel11.SuspendLayout();
-            this.guna2Panel10.SuspendLayout();
-            this.guna2Panel9.SuspendLayout();
-            this.guna2Panel8.SuspendLayout();
-            this.guna2Panel7.SuspendLayout();
-            this.guna2Panel5.SuspendLayout();
-            this.guna2Panel4.SuspendLayout();
-            this.guna2Panel3.SuspendLayout();
-            this.guna2Panel2.SuspendLayout();
-            this.guna2Panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbCopy)).BeginInit();
+            this.guna2Panel11.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
+            this.guna2Panel10.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).BeginInit();
+            this.guna2Panel9.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).BeginInit();
+            this.guna2Panel8.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
+            this.guna2Panel7.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
+            this.guna2Panel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).BeginInit();
+            this.guna2Panel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
+            this.guna2Panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
+            this.guna2Panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.guna2Panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ImageItem)).BeginInit();
             this.SuspendLayout();
             // 
@@ -138,6 +138,20 @@
             this.PlCodeNumber.Size = new System.Drawing.Size(249, 80);
             this.PlCodeNumber.TabIndex = 7;
             this.PlCodeNumber.Visible = false;
+            // 
+            // pbCopy
+            // 
+            this.pbCopy.BackColor = System.Drawing.Color.Black;
+            this.pbCopy.Image = global::WLRS_Project.Properties.Resources._20260824_070909;
+            this.pbCopy.ImageRotate = 0F;
+            this.pbCopy.Location = new System.Drawing.Point(173, 40);
+            this.pbCopy.Name = "pbCopy";
+            this.pbCopy.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
+            this.pbCopy.Size = new System.Drawing.Size(36, 37);
+            this.pbCopy.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pbCopy.TabIndex = 9;
+            this.pbCopy.TabStop = false;
+            this.pbCopy.Click += new System.EventHandler(this.pbCopy_Click);
             // 
             // lblCodeNumber
             // 
@@ -191,6 +205,16 @@
             this.guna2Panel11.Size = new System.Drawing.Size(241, 80);
             this.guna2Panel11.TabIndex = 6;
             // 
+            // pictureBox3
+            // 
+            this.pictureBox3.Image = global::WLRS_Project.Properties.Resources.Number_32;
+            this.pictureBox3.Location = new System.Drawing.Point(201, 21);
+            this.pictureBox3.Name = "pictureBox3";
+            this.pictureBox3.Size = new System.Drawing.Size(34, 32);
+            this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox3.TabIndex = 10;
+            this.pictureBox3.TabStop = false;
+            // 
             // lblStatus
             // 
             this.lblStatus.AutoSize = true;
@@ -224,6 +248,16 @@
             this.guna2Panel10.Name = "guna2Panel10";
             this.guna2Panel10.Size = new System.Drawing.Size(206, 80);
             this.guna2Panel10.TabIndex = 5;
+            // 
+            // pictureBox8
+            // 
+            this.pictureBox8.Image = global::WLRS_Project.Properties.Resources.Address_32;
+            this.pictureBox8.Location = new System.Drawing.Point(158, 16);
+            this.pictureBox8.Name = "pictureBox8";
+            this.pictureBox8.Size = new System.Drawing.Size(34, 32);
+            this.pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox8.TabIndex = 14;
+            this.pictureBox8.TabStop = false;
             // 
             // lblDistrict
             // 
@@ -259,6 +293,16 @@
             this.guna2Panel9.Size = new System.Drawing.Size(257, 80);
             this.guna2Panel9.TabIndex = 5;
             // 
+            // pictureBox9
+            // 
+            this.pictureBox9.Image = global::WLRS_Project.Properties.Resources.Address_321;
+            this.pictureBox9.Location = new System.Drawing.Point(218, 16);
+            this.pictureBox9.Name = "pictureBox9";
+            this.pictureBox9.Size = new System.Drawing.Size(34, 32);
+            this.pictureBox9.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox9.TabIndex = 15;
+            this.pictureBox9.TabStop = false;
+            // 
             // lblHub
             // 
             this.lblHub.AutoSize = true;
@@ -275,9 +319,9 @@
             this.label12.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label12.Location = new System.Drawing.Point(56, 4);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(103, 16);
+            this.label12.Size = new System.Drawing.Size(111, 16);
             this.label12.TabIndex = 1;
-            this.label12.Text = "الجهه المسلم لها";
+            this.label12.Text = "الجهة المسلم اليها";
             // 
             // guna2Panel8
             // 
@@ -292,6 +336,16 @@
             this.guna2Panel8.Name = "guna2Panel8";
             this.guna2Panel8.Size = new System.Drawing.Size(241, 80);
             this.guna2Panel8.TabIndex = 6;
+            // 
+            // pictureBox5
+            // 
+            this.pictureBox5.Image = global::WLRS_Project.Properties.Resources.Number_32;
+            this.pictureBox5.Location = new System.Drawing.Point(201, 22);
+            this.pictureBox5.Name = "pictureBox5";
+            this.pictureBox5.Size = new System.Drawing.Size(34, 32);
+            this.pictureBox5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox5.TabIndex = 11;
+            this.pictureBox5.TabStop = false;
             // 
             // lblCategory
             // 
@@ -327,6 +381,16 @@
             this.guna2Panel7.Size = new System.Drawing.Size(172, 80);
             this.guna2Panel7.TabIndex = 5;
             // 
+            // pictureBox6
+            // 
+            this.pictureBox6.Image = global::WLRS_Project.Properties.Resources.Calendar_32;
+            this.pictureBox6.Location = new System.Drawing.Point(126, 16);
+            this.pictureBox6.Name = "pictureBox6";
+            this.pictureBox6.Size = new System.Drawing.Size(34, 32);
+            this.pictureBox6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox6.TabIndex = 12;
+            this.pictureBox6.TabStop = false;
+            // 
             // lblCreatedAt
             // 
             this.lblCreatedAt.AutoSize = true;
@@ -360,6 +424,16 @@
             this.guna2Panel5.Name = "guna2Panel5";
             this.guna2Panel5.Size = new System.Drawing.Size(172, 80);
             this.guna2Panel5.TabIndex = 4;
+            // 
+            // pictureBox7
+            // 
+            this.pictureBox7.Image = global::WLRS_Project.Properties.Resources.Calendar_32;
+            this.pictureBox7.Location = new System.Drawing.Point(124, 16);
+            this.pictureBox7.Name = "pictureBox7";
+            this.pictureBox7.Size = new System.Drawing.Size(34, 32);
+            this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox7.TabIndex = 13;
+            this.pictureBox7.TabStop = false;
             // 
             // lblIncidentDate
             // 
@@ -395,6 +469,16 @@
             this.guna2Panel4.Size = new System.Drawing.Size(458, 80);
             this.guna2Panel4.TabIndex = 4;
             // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Image = global::WLRS_Project.Properties.Resources.Notes_32;
+            this.pictureBox2.Location = new System.Drawing.Point(412, 21);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(34, 32);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox2.TabIndex = 10;
+            this.pictureBox2.TabStop = false;
+            // 
             // lblItemTitle
             // 
             this.lblItemTitle.AutoSize = true;
@@ -428,6 +512,16 @@
             this.guna2Panel3.Name = "guna2Panel3";
             this.guna2Panel3.Size = new System.Drawing.Size(629, 110);
             this.guna2Panel3.TabIndex = 4;
+            // 
+            // pictureBox4
+            // 
+            this.pictureBox4.Image = global::WLRS_Project.Properties.Resources.Notes_32;
+            this.pictureBox4.Location = new System.Drawing.Point(595, 47);
+            this.pictureBox4.Name = "pictureBox4";
+            this.pictureBox4.Size = new System.Drawing.Size(34, 32);
+            this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox4.TabIndex = 11;
+            this.pictureBox4.TabStop = false;
             // 
             // txtDescription
             // 
@@ -477,6 +571,16 @@
             this.guna2Panel2.Size = new System.Drawing.Size(151, 80);
             this.guna2Panel2.TabIndex = 3;
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::WLRS_Project.Properties.Resources.Number_32;
+            this.pictureBox1.Location = new System.Drawing.Point(112, 21);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(34, 32);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 9;
+            this.pictureBox1.TabStop = false;
+            // 
             // lblItemType
             // 
             this.lblItemType.AutoSize = true;
@@ -511,6 +615,16 @@
             this.guna2Panel1.Size = new System.Drawing.Size(151, 80);
             this.guna2Panel1.TabIndex = 2;
             // 
+            // ImageItem
+            // 
+            this.ImageItem.Image = global::WLRS_Project.Properties.Resources.Number_32;
+            this.ImageItem.Location = new System.Drawing.Point(106, 22);
+            this.ImageItem.Name = "ImageItem";
+            this.ImageItem.Size = new System.Drawing.Size(34, 32);
+            this.ImageItem.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.ImageItem.TabIndex = 8;
+            this.ImageItem.TabStop = false;
+            // 
             // lblItemID
             // 
             this.lblItemID.AutoSize = true;
@@ -527,123 +641,9 @@
             this.label1.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(44, 3);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(65, 16);
+            this.label1.Size = new System.Drawing.Size(72, 16);
             this.label1.TabIndex = 1;
-            this.label1.Text = "رقم الخاص";
-            // 
-            // pbCopy
-            // 
-            this.pbCopy.BackColor = System.Drawing.Color.Black;
-            this.pbCopy.Image = global::WLRS_Project.Properties.Resources._20260824_070909;
-            this.pbCopy.ImageRotate = 0F;
-            this.pbCopy.Location = new System.Drawing.Point(173, 40);
-            this.pbCopy.Name = "pbCopy";
-            this.pbCopy.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
-            this.pbCopy.Size = new System.Drawing.Size(36, 37);
-            this.pbCopy.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pbCopy.TabIndex = 9;
-            this.pbCopy.TabStop = false;
-            this.pbCopy.Click += new System.EventHandler(this.pbCopy_Click);
-            // 
-            // pictureBox3
-            // 
-            this.pictureBox3.Image = global::WLRS_Project.Properties.Resources.Number_32;
-            this.pictureBox3.Location = new System.Drawing.Point(201, 21);
-            this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(34, 32);
-            this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox3.TabIndex = 10;
-            this.pictureBox3.TabStop = false;
-            // 
-            // pictureBox8
-            // 
-            this.pictureBox8.Image = global::WLRS_Project.Properties.Resources.Address_32;
-            this.pictureBox8.Location = new System.Drawing.Point(158, 16);
-            this.pictureBox8.Name = "pictureBox8";
-            this.pictureBox8.Size = new System.Drawing.Size(34, 32);
-            this.pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox8.TabIndex = 14;
-            this.pictureBox8.TabStop = false;
-            // 
-            // pictureBox9
-            // 
-            this.pictureBox9.Image = global::WLRS_Project.Properties.Resources.Address_321;
-            this.pictureBox9.Location = new System.Drawing.Point(218, 16);
-            this.pictureBox9.Name = "pictureBox9";
-            this.pictureBox9.Size = new System.Drawing.Size(34, 32);
-            this.pictureBox9.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox9.TabIndex = 15;
-            this.pictureBox9.TabStop = false;
-            // 
-            // pictureBox5
-            // 
-            this.pictureBox5.Image = global::WLRS_Project.Properties.Resources.Number_32;
-            this.pictureBox5.Location = new System.Drawing.Point(201, 22);
-            this.pictureBox5.Name = "pictureBox5";
-            this.pictureBox5.Size = new System.Drawing.Size(34, 32);
-            this.pictureBox5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox5.TabIndex = 11;
-            this.pictureBox5.TabStop = false;
-            // 
-            // pictureBox6
-            // 
-            this.pictureBox6.Image = global::WLRS_Project.Properties.Resources.Calendar_32;
-            this.pictureBox6.Location = new System.Drawing.Point(126, 16);
-            this.pictureBox6.Name = "pictureBox6";
-            this.pictureBox6.Size = new System.Drawing.Size(34, 32);
-            this.pictureBox6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox6.TabIndex = 12;
-            this.pictureBox6.TabStop = false;
-            // 
-            // pictureBox7
-            // 
-            this.pictureBox7.Image = global::WLRS_Project.Properties.Resources.Calendar_32;
-            this.pictureBox7.Location = new System.Drawing.Point(124, 16);
-            this.pictureBox7.Name = "pictureBox7";
-            this.pictureBox7.Size = new System.Drawing.Size(34, 32);
-            this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox7.TabIndex = 13;
-            this.pictureBox7.TabStop = false;
-            // 
-            // pictureBox2
-            // 
-            this.pictureBox2.Image = global::WLRS_Project.Properties.Resources.Notes_32;
-            this.pictureBox2.Location = new System.Drawing.Point(412, 21);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(34, 32);
-            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox2.TabIndex = 10;
-            this.pictureBox2.TabStop = false;
-            // 
-            // pictureBox4
-            // 
-            this.pictureBox4.Image = global::WLRS_Project.Properties.Resources.Notes_32;
-            this.pictureBox4.Location = new System.Drawing.Point(595, 47);
-            this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(34, 32);
-            this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox4.TabIndex = 11;
-            this.pictureBox4.TabStop = false;
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::WLRS_Project.Properties.Resources.Number_32;
-            this.pictureBox1.Location = new System.Drawing.Point(112, 21);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(34, 32);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 9;
-            this.pictureBox1.TabStop = false;
-            // 
-            // ImageItem
-            // 
-            this.ImageItem.Image = global::WLRS_Project.Properties.Resources.Number_32;
-            this.ImageItem.Location = new System.Drawing.Point(106, 22);
-            this.ImageItem.Name = "ImageItem";
-            this.ImageItem.Size = new System.Drawing.Size(34, 32);
-            this.ImageItem.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.ImageItem.TabIndex = 8;
-            this.ImageItem.TabStop = false;
+            this.label1.Text = "الرقم الخاص";
             // 
             // ctrlItemInfo
             // 
@@ -657,36 +657,36 @@
             this.guna2Panel6.PerformLayout();
             this.PlCodeNumber.ResumeLayout(false);
             this.PlCodeNumber.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbCopy)).EndInit();
             this.guna2Panel11.ResumeLayout(false);
             this.guna2Panel11.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             this.guna2Panel10.ResumeLayout(false);
             this.guna2Panel10.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).EndInit();
             this.guna2Panel9.ResumeLayout(false);
             this.guna2Panel9.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).EndInit();
             this.guna2Panel8.ResumeLayout(false);
             this.guna2Panel8.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
             this.guna2Panel7.ResumeLayout(false);
             this.guna2Panel7.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
             this.guna2Panel5.ResumeLayout(false);
             this.guna2Panel5.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).EndInit();
             this.guna2Panel4.ResumeLayout(false);
             this.guna2Panel4.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.guna2Panel3.ResumeLayout(false);
             this.guna2Panel3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
             this.guna2Panel2.ResumeLayout(false);
             this.guna2Panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.guna2Panel1.ResumeLayout(false);
             this.guna2Panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pbCopy)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ImageItem)).EndInit();
             this.ResumeLayout(false);
 

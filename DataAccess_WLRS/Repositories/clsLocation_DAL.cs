@@ -14,56 +14,56 @@ namespace DataAccess_WLRS.Repositories
     public class clsLocation_DAL : ILocationRepository
     {
 
-        public DataTable GetAll()
+        public async Task<DataTable> GetAllAsync()
         {
            throw new NotImplementedException();
         }
 
-      public DataTable GetAllDistrict()
+      public async Task<DataTable> GetAllDistrictAsync()
         {
             DataTable dataTable = new DataTable();
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select District from Locations";
-
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    try
+                    string Query = @"Select District from Locations";
+
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Connection.Open();
-                        using (SqlDataReader reader = Command.ExecuteReader())
-                        {
-                            if (reader.HasRows)
+                            Connection.Open();
+                            using (SqlDataReader reader = Command.ExecuteReader())
                             {
-                                dataTable.Load(reader);
+                                if (reader.HasRows)
+                                {
+                                    dataTable.Load(reader);
+                                }
                             }
-                        }
-                    }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
                     }
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return dataTable;
         }
 
-        public int? GetLocationIDByLocationName(string LocationName)
+        public async Task<int?> GetLocationIDByLocationNameAsync(string LocationName)
         {
             int? LocationID = null;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select LocationID from Locations
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    string Query = @"Select LocationID from Locations
                                  Where District = @LocationName";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-                    Command.Parameters.AddWithValue("@LocationName", LocationName);
-
-                    try
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
+                        Command.Parameters.AddWithValue("@LocationName", LocationName);
+
                         Connection.Open();
 
                         object Result = Command.ExecuteScalar();
@@ -73,31 +73,31 @@ namespace DataAccess_WLRS.Repositories
                         else
                             LocationID = null;
                     }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
-                    }
-                }
 
+                }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return LocationID;
         }
 
-        public string GetLocationNameByLocationID(int LocationID)
+        public async Task<string> GetLocationNameByLocationIDAsync(int LocationID)
         {
             string LocationName = "";
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select District from Locations
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    string Query = @"Select District from Locations
                                  Where  LocationID= @LocationID";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-                    Command.Parameters.AddWithValue("@LocationID", LocationID);
-
-                    try
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
+                        Command.Parameters.AddWithValue("@LocationID", LocationID);
+
                         Connection.Open();
 
                         object Result = Command.ExecuteScalar();
@@ -105,60 +105,67 @@ namespace DataAccess_WLRS.Repositories
                         if (Result != null && Result != DBNull.Value)
                             LocationName = Result.ToString();
                     }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
-                    }
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return LocationName;
         }
 
-        public clsLocationEntities Find(int LocationID)
+        public async Task<clsLocationEntities> FindAsync(int LocationID)
         {
             clsLocationEntities CategoryEntities = new clsLocationEntities();
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select * From Locations Where LocationID = @LocationID";
-
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
+                    string Query = @"Select * From Locations Where LocationID = @LocationID";
 
-                    Command.Parameters.AddWithValue("@LocationID", LocationID);
-
-                    Connection.Open();
-
-                    using (SqlDataReader Reader = Command.ExecuteReader())
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        if (Reader.Read())
+
+                        Command.Parameters.AddWithValue("@LocationID", LocationID);
+
+                        Connection.Open();
+
+                        using (SqlDataReader Reader = Command.ExecuteReader())
                         {
-                            CategoryEntities.LocationID = LocationID;
-                            CategoryEntities.District = Reader["District"].ToString();
+                            if (Reader.Read())
+                            {
+                                CategoryEntities.LocationID = LocationID;
+                                CategoryEntities.District = Reader["District"].ToString();
+                            }
+                            else
+                                CategoryEntities = null;
                         }
-                        else
-                            CategoryEntities = null;
                     }
                 }
             }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return CategoryEntities;
         }
-       public bool IsExist(int ID)
+       public async Task<bool> IsExistAsync(int ID)
         {
-            return false;
+            throw new NotImplementedException();
         }
 
-        public bool Add( clsLocationEntities entity)
+        public async Task<bool> AddAsync( clsLocationEntities entity)
         {
-            return false;
+            throw new NotImplementedException();
         }
-        public bool Update(clsLocationEntities entity)
+        public async Task<bool> UpdateAsync(clsLocationEntities entity)
         {
-            return false;
+            throw new NotImplementedException();
         }
-        public bool Delete(int ID)
+        public async Task<bool> DeleteAsync(int ID)
         {
-            return false;
+            throw new NotImplementedException();
         }
 
     }

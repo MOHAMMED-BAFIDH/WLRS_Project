@@ -25,13 +25,13 @@ namespace WLRS_Project.Claims
             _HubID = HubID;
         }
 
-        private void LoadDateClaim()
+        private async void LoadDateClaim()
         {
             clsClaim_BLL Claim = new clsClaim_BLL();
 
             clsClaimsEntities ClaimsEntities = new clsClaimsEntities();
 
-            ClaimsEntities = Claim.FindClaim(_ClaimID);
+            ClaimsEntities =await Claim.FindClaimAsync(_ClaimID);
 
             lblClaimID.Text = _ClaimID.ToString();
             lblStatus.Text = ClaimsEntities.StatusText;
@@ -51,7 +51,7 @@ namespace WLRS_Project.Claims
             this.Close();
         }
 
-        private void btnWorth_Click(object sender, EventArgs e)
+        private async void btnWorth_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("?هل انت متأكد هذه المعلومات صحيحه", "هل انت  متأكد؟؟", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
             {
@@ -59,9 +59,9 @@ namespace WLRS_Project.Claims
 
                 clsClaimsEntities ClaimEntities = new clsClaimsEntities();
 
-                ClaimEntities = Claim.FindClaim(_ClaimID);
+                ClaimEntities =await Claim.FindClaimAsync(_ClaimID);
 
-                if (Claim.DeliveryOfTheLost(ClaimEntities, _HubID))
+                if (await Claim.DeliveryOfTheLostAsync(ClaimEntities, _HubID))
                 {
                     MessageBox.Show($"تم الموافقة على الطلب", "تمت العملية", MessageBoxButtons.OK, MessageBoxIcon.Information);
 

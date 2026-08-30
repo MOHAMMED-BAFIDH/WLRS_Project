@@ -23,13 +23,13 @@ namespace WLRS_Project.Items.List_Waiting_for_Deposit
             _ItemID = ItemID;
         }
 
-        private void LoadInfoPickupLost()
+        private async void LoadInfoPickupLost()
         {
             DataTable dtInfo = new DataTable();
 
            clsItems_BLL Item = new clsItems_BLL();
 
-          dtInfo =  Item.InfoPickupandLost(_ItemID);
+          dtInfo = await  Item.InfoPickupandLostAsync(_ItemID);
 
             foreach(DataRow row in dtInfo.Rows)
             {
@@ -53,13 +53,13 @@ namespace WLRS_Project.Items.List_Waiting_for_Deposit
             this.Close();
         }        
 
-        private void btnDeposit_Click(object sender, EventArgs e)
+        private async void btnDeposit_Click(object sender, EventArgs e)
         {
             clsClaim_BLL Claim = new clsClaim_BLL();
 
             if (MessageBox.Show("هل انت متأكد من ايداع المفقود", "هل انت متأكد", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
             {
-                if (Claim.DeliveryConfirmation(_ItemID))
+                if (await Claim.DeliveryConfirmationAsync(_ItemID))
                 {
                     MessageBox.Show("تم استلام الغرض", "تمت العملية", MessageBoxButtons.OK, MessageBoxIcon.Information);
 

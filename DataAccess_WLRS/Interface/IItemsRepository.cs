@@ -10,13 +10,11 @@ namespace DataAccess_WLRS.Interface
 {
     public interface IItemsRepository : IGenericRepository<clsItemsEntities>
     {
-
-        DataTable GetAll(int PageNumber);
-        string GetCodeItemByItemID(int ItemID);
-        DataTable GetWaitingItems(int HubID);
-        DataTable GetDepositItems(int HubID);
-
-        DataTable InfoPickupandLost(int ItemID);
+        Task<DataTable> GetAllAsync(int PageNumber);
+        Task<string> GetCodeItemByItemIDAsync(int ItemID);
+        Task<DataTable> GetWaitingItemsAsync(int HubID);
+        Task<DataTable> GetDepositItemsAsync(int HubID);
+        Task<DataTable> InfoPickupandLostAsync(int ItemID);
 
         int GetTotalItems();
 

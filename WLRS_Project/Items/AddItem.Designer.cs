@@ -93,9 +93,9 @@
             this.label2.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.Location = new System.Drawing.Point(209, 70);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(69, 14);
+            this.label2.Size = new System.Drawing.Size(77, 14);
             this.label2.TabIndex = 31;
-            this.label2.Text = "وصف العام";
+            this.label2.Text = "الوصف العام";
             // 
             // txtGeneralDescription
             // 
@@ -201,7 +201,7 @@
             this.btnPost.Name = "btnPost";
             this.btnPost.Size = new System.Drawing.Size(159, 33);
             this.btnPost.TabIndex = 10;
-            this.btnPost.Text = "نشر البلاغ";
+            this.btnPost.Text = "اضافة بلاغ";
             this.btnPost.Click += new System.EventHandler(this.btnPost_Click);
             // 
             // rbtnObtained

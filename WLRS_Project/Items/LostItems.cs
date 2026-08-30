@@ -24,17 +24,15 @@ namespace WLRS_Project
         clsItems_BLL _Items = new clsItems_BLL();
         DataTable _dtItem;
 
-        private int _CategoryID = 0;
-
         private short _PageFrom = 1;
         private short _ToPage;
         private double _TotalItmes = 0;
 
-        private void LoadAllCategoryName()
+        private async void LoadAllCategoryName()
         {
             clsCategories_BLL Category = new clsCategories_BLL();
 
-            DataTable AllCategoryName = Category.GatAllCategoryName();
+            DataTable AllCategoryName = await Category.GatAllCategoryNameAsync();
 
             foreach (DataRow row in AllCategoryName.Rows)
             {
@@ -86,9 +84,9 @@ namespace WLRS_Project
             FilterItems();
         }
 
-        private void LoadDataItems(int PageNumber)
+        private async void LoadDataItems(int PageNumber)
         {
-           _dtItem =  _Items.GetItems(PageNumber);
+           _dtItem =await  _Items.GetItems(PageNumber);
 
             if (_dtItem == null || _dtItem.Rows.Count == 0)
             {
@@ -115,7 +113,7 @@ namespace WLRS_Project
             TotalPages();
         }
         
-        private void FilterItems()
+        private async void FilterItems()
         {
             if(_dtItem == null) {  return; }
 
@@ -134,7 +132,7 @@ namespace WLRS_Project
             {
                 clsCategories_BLL Categories = new clsCategories_BLL();
 
-                int? CategoryID = Categories.GetCategoryIDByCategoryName(cbCategory.Text);
+                int? CategoryID = await Categories.GetCategoryIDByCategoryNameAsync(cbCategory.Text);
 
                 if (CategoryID.HasValue)
                     Conditions.Add($"CategoryID = {CategoryID.Value}");

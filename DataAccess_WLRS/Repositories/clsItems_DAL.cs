@@ -14,94 +14,120 @@ namespace DataAccess_WLRS.Repositories
     public class clsItems_DAL : IItemsRepository
     {
 
-       public DataTable GetAll(int PageNumber)
+       public async Task<DataTable> GetAllAsync(int PageNumber)
         {
             DataTable Items = new DataTable();
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                using (SqlCommand Command = new SqlCommand("SP_GetItems", Connection))
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.CommandType = CommandType.StoredProcedure;
-
-                    Command.Parameters.AddWithValue("@PageNumber", PageNumber);
-                    
-                    Connection.Open();
-
-                    using (SqlDataReader Reader = Command.ExecuteReader())
+                    using (SqlCommand Command = new SqlCommand("SP_GetItems", Connection))
                     {
-                        if (Reader.HasRows)
+                        Command.CommandType = CommandType.StoredProcedure;
+
+                        Command.Parameters.AddWithValue("@PageNumber", PageNumber);
+
+                        Connection.Open();
+
+                        using (SqlDataReader Reader = Command.ExecuteReader())
                         {
-                            Items.Load(Reader);
+                            if (Reader.HasRows)
+                            {
+                                Items.Load(Reader);
+                            }
                         }
                     }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return Items;
         }
 
-        public DataTable GetWaitingItems(int HubID)
+        public async Task<DataTable> GetWaitingItemsAsync(int HubID)
         {
             DataTable Items = new DataTable();
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                using (SqlCommand Command = new SqlCommand("SP_GetWaitingItems", Connection))
+
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.CommandType = CommandType.StoredProcedure;
-
-                    Command.Parameters.AddWithValue("@HubID", HubID);
-
-                    Connection.Open();
-
-                    using (SqlDataReader Reader = Command.ExecuteReader())
+                    using (SqlCommand Command = new SqlCommand("SP_GetWaitingItems", Connection))
                     {
-                        if (Reader.HasRows)
+                        Command.CommandType = CommandType.StoredProcedure;
+
+                        Command.Parameters.AddWithValue("@HubID", HubID);
+
+                        Connection.Open();
+
+                        using (SqlDataReader Reader = Command.ExecuteReader())
                         {
-                            Items.Load(Reader);
+                            if (Reader.HasRows)
+                            {
+                                Items.Load(Reader);
+                            }
                         }
                     }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return Items;
         }
 
-       public DataTable GetDepositItems(int HubID)
+       public async Task<DataTable> GetDepositItemsAsync(int HubID)
         {
             DataTable Items = new DataTable();
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                using (SqlCommand Command = new SqlCommand("SP_GetDepositItems", Connection))
+
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.CommandType = CommandType.StoredProcedure;
-
-                    Command.Parameters.AddWithValue("@HubID", HubID);
-
-                    Connection.Open();
-
-                    using (SqlDataReader Reader = Command.ExecuteReader())
+                    using (SqlCommand Command = new SqlCommand("SP_GetDepositItems", Connection))
                     {
-                        if (Reader.HasRows)
+                        Command.CommandType = CommandType.StoredProcedure;
+
+                        Command.Parameters.AddWithValue("@HubID", HubID);
+
+                        Connection.Open();
+
+                        using (SqlDataReader Reader = Command.ExecuteReader())
                         {
-                            Items.Load(Reader);
+                            if (Reader.HasRows)
+                            {
+                                Items.Load(Reader);
+                            }
                         }
                     }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return Items;
         }
 
-        public DataTable InfoPickupandLost(int ItemID)
+        public async Task<DataTable> InfoPickupandLostAsync(int ItemID)
         {
             DataTable Items = new DataTable();
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select CONCAT(' ',Finder.FirstName + ' ' + Finder.SecondName + ' ' + Finder.ThirdName + ' ' + Finder.LastName) as FullNamePickup,
+
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+                {
+                    string Query = @"Select CONCAT(' ',Finder.FirstName + ' ' + Finder.SecondName + ' ' + Finder.ThirdName + ' ' + Finder.LastName) as FullNamePickup,
                                  	   Finder.Phone,
                                  	   CONCAT(' ',Claimer.FirstName + ' ' + Claimer.SecondName + ' ' + Claimer.ThirdName + ' ' + Claimer.LastName) as FullNameLost
                                   from Claims C
@@ -113,156 +139,187 @@ namespace DataAccess_WLRS.Repositories
                                  
                                  Where I.ItemID = @ItemID and I.Status in(2,3)";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
-                {
-                    Command.Parameters.AddWithValue("@ItemID", ItemID);
-
-                    Connection.Open();
-
-                    using (SqlDataReader Reader = Command.ExecuteReader())
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        if (Reader.HasRows)
+                        Command.Parameters.AddWithValue("@ItemID", ItemID);
+
+                        Connection.Open();
+
+                        using (SqlDataReader Reader = Command.ExecuteReader())
                         {
-                            Items.Load(Reader);
+                            if (Reader.HasRows)
+                            {
+                                Items.Load(Reader);
+                            }
                         }
                     }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return Items;
         }
         
-        public clsItemsEntities Find(int ItemID)
+        public async Task<clsItemsEntities> FindAsync(int ItemID)
         {
             clsItemsEntities ItemEntity = new clsItemsEntities();
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                using (SqlCommand Command = new SqlCommand("SP_FindItem", Connection))
+
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.CommandType = CommandType.StoredProcedure;
-
-                    Command.Parameters.AddWithValue("@ItemID", ItemID);
-
-                    Connection.Open();
-
-                    using (SqlDataReader Reader = Command.ExecuteReader())
+                    using (SqlCommand Command = new SqlCommand("SP_FindItem", Connection))
                     {
-                        if (Reader.Read())
+                        Command.CommandType = CommandType.StoredProcedure;
+
+                        Command.Parameters.AddWithValue("@ItemID", ItemID);
+
+                        Connection.Open();
+
+                        using (SqlDataReader Reader = Command.ExecuteReader())
                         {
-                            ItemEntity.ItemID = ItemID;
+                            if (Reader.Read())
+                            {
+                                ItemEntity.ItemID = ItemID;
 
-                            ItemEntity.ItemType = (enItemType)Reader["ItemType"];
-                            ItemEntity.Title = Reader["Title"].ToString();
-                            ItemEntity.GeneralDescription = Reader["Description"].ToString();
-                            ItemEntity.IncidentDate = (DateTime)Reader["IncidentDate"];
-                            ItemEntity.Status = (enItemStatus)Reader["Status"];
-                            ItemEntity.CreatedAt = (DateTime)Reader["CreatedAt"];
-                            ItemEntity.UserID = (int)Reader["UserID"];
-                            ItemEntity.CategoryID = (int)Reader["CategoryID"];
-                            ItemEntity.LocationID = (int)Reader["LocationID"];
+                                ItemEntity.ItemType = (enItemType)Reader["ItemType"];
+                                ItemEntity.Title = Reader["Title"].ToString();
+                                ItemEntity.GeneralDescription = Reader["Description"].ToString();
+                                ItemEntity.IncidentDate = (DateTime)Reader["IncidentDate"];
+                                ItemEntity.Status = (enItemStatus)Reader["Status"];
+                                ItemEntity.CreatedAt = (DateTime)Reader["CreatedAt"];
+                                ItemEntity.UserID = (int)Reader["UserID"];
+                                ItemEntity.CategoryID = (int)Reader["CategoryID"];
+                                ItemEntity.LocationID = (int)Reader["LocationID"];
 
 
-                            if (Reader["HubID"] != null && Reader["HubID"] != DBNull.Value)
-                                ItemEntity.HubID = (int)Reader["HubID"];
-                            else
-                                ItemEntity.HubID = null;
+                                if (Reader["HubID"] != null && Reader["HubID"] != DBNull.Value)
+                                    ItemEntity.HubID = (int)Reader["HubID"];
+                                else
+                                    ItemEntity.HubID = null;
+                            }
                         }
                     }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return ItemEntity;
         }
-        public bool IsExist(int ID)
+        public async Task<bool> IsExistAsync(int ID)
         {
             throw new NotImplementedException();
         }
        
-        public bool Add(clsItemsEntities entity)
+        public async Task<bool> AddAsync(clsItemsEntities entity)
         {
             bool Saccessfully = false;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                using (SqlCommand Command = new SqlCommand("SP_InsertItem", Connection))
+
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.CommandType = CommandType.StoredProcedure;
-
-                    Command.Parameters.AddWithValue("@ItemType", (int)entity.ItemType);
-                    Command.Parameters.AddWithValue("@Title", entity.Title);
-                    Command.Parameters.AddWithValue("@GeneralDescription", entity.GeneralDescription);
-                    Command.Parameters.AddWithValue("@IncidentDate", entity.IncidentDate);
-                    Command.Parameters.AddWithValue("@UserID", entity.UserID);
-                    Command.Parameters.AddWithValue("@CategoryID", entity.CategoryID);
-                    Command.Parameters.AddWithValue("@LocationID", entity.LocationID);
-
-                    SqlParameter OutputParam = new SqlParameter("@NewID", SqlDbType.Int)
-                     {
-                        Direction = ParameterDirection.Output
-
-                    };
-                    Command.Parameters.Add(OutputParam);
-
-                    Connection.Open();
-
-                    object Result = Command.ExecuteNonQuery();
-
-                    if (Result != null && OutputParam.Value != DBNull.Value)
+                    using (SqlCommand Command = new SqlCommand("SP_InsertItem", Connection))
                     {
-                        entity.ItemID = Convert.ToInt32(OutputParam.Value);
+                        Command.CommandType = CommandType.StoredProcedure;
 
-                       Saccessfully = true;
+                        Command.Parameters.AddWithValue("@ItemType", (int)entity.ItemType);
+                        Command.Parameters.AddWithValue("@Title", entity.Title);
+                        Command.Parameters.AddWithValue("@GeneralDescription", entity.GeneralDescription);
+                        Command.Parameters.AddWithValue("@IncidentDate", entity.IncidentDate);
+                        Command.Parameters.AddWithValue("@UserID", entity.UserID);
+                        Command.Parameters.AddWithValue("@CategoryID", entity.CategoryID);
+                        Command.Parameters.AddWithValue("@LocationID", entity.LocationID);
+
+                        SqlParameter OutputParam = new SqlParameter("@NewID", SqlDbType.Int)
+                        {
+                            Direction = ParameterDirection.Output
+
+                        };
+                        Command.Parameters.Add(OutputParam);
+
+                        Connection.Open();
+
+                        object Result = Command.ExecuteNonQuery();
+
+                        if (Result != null && OutputParam.Value != DBNull.Value)
+                        {
+                            entity.ItemID = Convert.ToInt32(OutputParam.Value);
+
+                            Saccessfully = true;
+                        }
+
                     }
-                    
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return Saccessfully;
         }
 
-        public  bool Update(clsItemsEntities entity)
+        public async Task<bool> UpdateAsync(clsItemsEntities entity)
         {
             bool Saccessfully = false;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                using (SqlCommand Command = new SqlCommand("SP_UpdateItem", Connection))
+
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.CommandType = CommandType.StoredProcedure;
-
-                    Command.Parameters.AddWithValue("@ItemID", entity.ItemID);
-                    Command.Parameters.AddWithValue("@ItemType", (int)entity.ItemType);
-                    Command.Parameters.AddWithValue("@Title", entity.Title);
-                    Command.Parameters.AddWithValue("@GeneralDescription", entity.GeneralDescription);
-
-                    Connection.Open();
-
-                    object Result = Command.ExecuteNonQuery();
-
-                    if (Result != null && Result != DBNull.Value)
+                    using (SqlCommand Command = new SqlCommand("SP_UpdateItem", Connection))
                     {
-                        Saccessfully = true;
+                        Command.CommandType = CommandType.StoredProcedure;
+
+                        Command.Parameters.AddWithValue("@ItemID", entity.ItemID);
+                        Command.Parameters.AddWithValue("@ItemType", (int)entity.ItemType);
+                        Command.Parameters.AddWithValue("@Title", entity.Title);
+                        Command.Parameters.AddWithValue("@GeneralDescription", entity.GeneralDescription);
+
+                        Connection.Open();
+
+                        object Result = Command.ExecuteNonQuery();
+
+                        if (Result != null && Result != DBNull.Value)
+                        {
+                            Saccessfully = true;
+                        }
                     }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return Saccessfully;
         }
 
-        public string GetCodeItemByItemID(int ItemID)
+        public async Task<string> GetCodeItemByItemIDAsync(int ItemID)
         {
             string CodeNumber = string.Empty;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select ClaimCode from Claims Where ItemID = @ItemID and ClaimCode is not null";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    Command.Parameters.AddWithValue("@ItemID", ItemID);
+                    string Query = @"Select ClaimCode from Claims Where ItemID = @ItemID and ClaimCode is not null";
 
-                    try
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
+                        Command.Parameters.AddWithValue("@ItemID", ItemID);
+
                         Connection.Open();
 
                         object Result = Command.ExecuteScalar();
@@ -270,17 +327,16 @@ namespace DataAccess_WLRS.Repositories
                         if (Result != null && Result != DBNull.Value)
                             CodeNumber = Result.ToString();
                     }
-                    catch (Exception)
-                    {
-                        //Console.WriteLine("Error: " + Ex.Message);
-                    }
                 }
             }
-
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
+            }
             return CodeNumber;
         }
 
-        public bool Delete(int ID)
+        public async Task<bool> DeleteAsync(int ID)
         {
             throw new NotImplementedException();
         }
@@ -289,31 +345,33 @@ namespace DataAccess_WLRS.Repositories
         {
             int TotalItems = 0;
 
-            using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
+            try
             {
-                string Query = @"Select Count(*) as TotalItems from Items Where Status not In(3,4)";
 
-                using (SqlCommand Command = new SqlCommand(Query, Connection))
+
+                using (SqlConnection Connection = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString))
                 {
-                    try
-                    {
-                        Connection.Open();
+                    string Query = @"Select Count(*) as TotalItems from Items Where Status not In(3,4)";
 
-                        object Result = Command.ExecuteScalar();
-
-                        if (Result != null && Result != DBNull.Value)
-                            TotalItems = int.Parse(Result.ToString());
-                    }
-                    catch (Exception)
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        //Console.WriteLine("Error: " + Ex.Message);
+                            Connection.Open();
+
+                            object Result = Command.ExecuteScalar();
+
+                            if (Result != null && Result != DBNull.Value)
+                                TotalItems = int.Parse(Result.ToString());
                     }
                 }
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine("Error: " + Ex.Message);
             }
             return TotalItems;
         }
 
-        public DataTable GetAll()
+        public async Task<DataTable> GetAllAsync()
         {
             throw new NotImplementedException();
         }

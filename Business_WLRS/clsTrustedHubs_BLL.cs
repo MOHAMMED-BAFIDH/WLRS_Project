@@ -24,28 +24,28 @@ namespace Business_WLRS
             _TrustedHubsRepository = trustedHubs;
         }
 
-        public DataTable GetTrurstedHubs()
+        public Task <DataTable> GetTrurstedHubsAsync()
         {
-            return _TrustedHubsRepository.GetAll();
+            return _TrustedHubsRepository.GetAllAsync();
         }
 
-        public DataTable GetTrurstedHubsName()
+        public async Task<DataTable> GetTrurstedHubsName()
         {
-            return _TrustedHubsRepository.GetAllHubsName();
+            return await _TrustedHubsRepository.GetAllHubsNameAsync();
         }
 
-        public clsTrustedHubsEntities FindHub(int HubID)
+        public async Task<clsTrustedHubsEntities> FindHub(int HubID)
         {
-            return _TrustedHubsRepository.Find(HubID);
+            return await _TrustedHubsRepository.FindAsync(HubID);
         }
 
-        public bool Save(clsTrustedHubsEntities trustedHubsEntities)
+        public async Task<bool> Save(clsTrustedHubsEntities trustedHubsEntities)
         {
             switch(trustedHubsEntities.Mode)
             {
                 case enMode.AddNew:
 
-                    if(_TrustedHubsRepository.Add(trustedHubsEntities))
+                    if(await _TrustedHubsRepository.AddAsync(trustedHubsEntities))
                     {
                         trustedHubsEntities.Mode = enMode.Update;
                         return true;
@@ -55,20 +55,20 @@ namespace Business_WLRS
 
                 case enMode.Update:
 
-                   return _TrustedHubsRepository.Update(trustedHubsEntities);
+                   return await _TrustedHubsRepository.UpdateAsync(trustedHubsEntities);
             }
 
             return false;
         }
 
-        public int GetHubIDByHubName(string hubName)
+        public async Task<int> GetHubIDByHubName(string hubName)
         {
-            return _TrustedHubsRepository.GetHubIDByHubName(hubName);
+            return await _TrustedHubsRepository.GetHubIDByHubNameAsync(hubName);
         }
 
-        public string GetHubNameByHubID(int HubID)
+        public async Task<string> GetHubNameByHubID(int HubID)
         {
-            return _TrustedHubsRepository.GetHubNameByHubID(HubID);
+            return await _TrustedHubsRepository.GetHubNameByHubIDAsync(HubID);
         }
 
         public string GetAddressByHubName(string hubName)

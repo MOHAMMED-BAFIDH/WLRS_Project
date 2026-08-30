@@ -10,8 +10,8 @@ namespace DataAccess_WLRS.Interface
 {
     public interface ILocationRepository : IGenericRepository<clsLocationEntities>
     {
-        DataTable GetAllDistrict();
-        int? GetLocationIDByLocationName(string locationName);
-        string GetLocationNameByLocationID(int LocationID);
+       Task <DataTable> GetAllDistrictAsync();
+        Task<int?> GetLocationIDByLocationNameAsync(string locationName);
+        Task<string> GetLocationNameByLocationIDAsync(int LocationID);
     }
 }

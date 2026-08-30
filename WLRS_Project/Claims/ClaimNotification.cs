@@ -20,11 +20,11 @@ namespace WLRS_Project.Claims
 
         private DataTable _dtAllClaims;
 
-        private void GetAllClaims()
+        private async void GetAllClaims()
         {
             clsClaim_BLL Claim = new clsClaim_BLL();
 
-            _dtAllClaims = Claim.GetAllClaimsByUserID((int)clsGeneralUser.CurrentUser.UserID);
+            _dtAllClaims =await Claim.GetAllClaimsByUserIDAsync((int)clsGeneralUser.CurrentUser.UserID);
 
             dgvClaims.DataSource = _dtAllClaims;
 

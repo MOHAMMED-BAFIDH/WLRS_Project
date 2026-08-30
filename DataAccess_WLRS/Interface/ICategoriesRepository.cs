@@ -10,8 +10,8 @@ namespace DataAccess_WLRS.Interface
 
     public interface ICategoriesRepository : IGenericRepository<clsCategoriesEntities>
     {
-        int? GetCategoryIDByCategoryName(string CategoryName);
-        string GetCategoryNameByCategoryID(int CategoryID);
+        Task<int?> GetCategoryIDByCategoryNameAsync(string CategoryName);
+        Task<string> GetCategoryNameByCategoryIDAsync(int CategoryID);
     }
 
 }

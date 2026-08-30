@@ -43,23 +43,23 @@ namespace Business_WLRS
             _LocationRepository = LocationRepository;
         }
 
-        public DataTable GetItems(int PageNumber)
+        public  Task<DataTable> GetItems(int PageNumber)
         {
-            return _ItemRepository.GetAll(PageNumber);
+            return _ItemRepository.GetAllAsync(PageNumber);
         }
-        public DataTable GetWaitingItems(int HubID)
+        public Task<DataTable> GetWaitingItems(int HubID)
         {
-            return _ItemRepository.GetWaitingItems(HubID);
-        }
-
-        public DataTable GetDepositItems(int HubID)
-        {
-            return _ItemRepository.GetDepositItems(HubID);
+            return _ItemRepository.GetWaitingItemsAsync(HubID);
         }
 
-       public DataTable  InfoPickupandLost(int ItemID)
+        public Task<DataTable> GetDepositItems(int HubID)
         {
-            return _ItemRepository.InfoPickupandLost(ItemID);
+            return _ItemRepository.GetDepositItemsAsync(HubID);
+        }
+
+       public async Task< DataTable>  InfoPickupandLostAsync(int ItemID)
+        {
+            return await _ItemRepository.InfoPickupandLostAsync(ItemID);
         }
        
         public int GetTotalItems()
@@ -67,33 +67,33 @@ namespace Business_WLRS
             return _ItemRepository.GetTotalItems();
         }
 
-        public clsItemsEntities FindItem(int itemID)
+        public async Task<clsItemsEntities> FindItemAsync(int itemID)
         {
-            clsItemsEntities ItemsEntities = _ItemRepository.Find(itemID);
+            clsItemsEntities ItemsEntities =await _ItemRepository.FindAsync(itemID);
 
-            ItemsEntities.FinderUsersEntities = _UsersRepository.Find((int)ItemsEntities.UserID);
-            ItemsEntities.CategoriesEntities = _CategoriesRepository.Find((int)ItemsEntities.CategoryID);
+            ItemsEntities.FinderUsersEntities = await _UsersRepository.FindAsync((int)ItemsEntities.UserID);
+            ItemsEntities.CategoriesEntities = await _CategoriesRepository.FindAsync((int)ItemsEntities.CategoryID);
 
             if (ItemsEntities.HubID != null)
-                ItemsEntities.HubsEntities = _TrustedHubs.Find((int)ItemsEntities.HubID);
+                ItemsEntities.HubsEntities = await _TrustedHubs.FindAsync((int)ItemsEntities.HubID);
 
-            ItemsEntities.LocationEntities = _LocationRepository.Find((int)ItemsEntities.LocationID);
+            ItemsEntities.LocationEntities = await _LocationRepository.FindAsync((int)ItemsEntities.LocationID);
 
             return ItemsEntities;
         }
 
-        public string GetCodeItemByItemID(int ItemID)
+        public async Task<string> GetCodeItemByItemIDAsync(int ItemID)
         {
-            return _ItemRepository.GetCodeItemByItemID(ItemID);
+            return await _ItemRepository.GetCodeItemByItemIDAsync(ItemID);
         }
 
-        public bool SaveItem(clsItemsEntities ItemEntities)
+        public async Task<bool> SaveItemAsync(clsItemsEntities ItemEntities)
         {
             switch (ItemEntities.Mode)
             {
                 case enMode.AddNew:
                    
-                    if (_ItemRepository.Add(ItemEntities))
+                    if (await _ItemRepository.AddAsync(ItemEntities))
                     {
                         if (ItemEntities.ItemType == enItemType.Lost)
                         {
@@ -104,7 +104,7 @@ namespace Business_WLRS
                             claimsEntities.OwnerUserID = (int)ItemEntities.UserID;
                             claimsEntities.ItemID = (int)ItemEntities.ItemID;
 
-                            if (!Claim.AddClaim(claimsEntities)) { return false; }
+                            if ( !await Claim.AddClaimAsync(claimsEntities)) { return false; }
                         }
 
 
@@ -114,7 +114,7 @@ namespace Business_WLRS
                     break;
 
                 case enMode.Update:
-                    return _ItemRepository.Update(ItemEntities);
+                    return await _ItemRepository.UpdateAsync(ItemEntities);
             }
 
             return false;

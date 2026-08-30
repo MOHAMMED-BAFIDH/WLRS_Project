@@ -24,11 +24,11 @@ namespace WLRS_Project.Items.List_Depositor
 
         private DataTable _dtDepositItems;
 
-        private void LoadDepositItems()
+        private async void LoadDepositItems()
         {
             clsItems_BLL Item = new clsItems_BLL();
 
-            _dtDepositItems = Item.GetDepositItems(_HubID);
+            _dtDepositItems =await Item.GetDepositItems(_HubID);
 
             dgvDepositItems.DataSource = _dtDepositItems;
 

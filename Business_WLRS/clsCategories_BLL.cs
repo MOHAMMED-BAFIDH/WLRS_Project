@@ -26,24 +26,24 @@ namespace Business_WLRS
             _CategoryRepository = categoriesRepository;
         }
 
-        public DataTable GatAllCategoryName()
+        public Task<DataTable> GatAllCategoryNameAsync()
         {
-           return  _CategoryRepository.GetAll();
+           return  _CategoryRepository.GetAllAsync();
         }
 
-        public clsCategoriesEntities FindCategory(int CategoryID)
+        public async Task<clsCategoriesEntities> FindCategoryAsync(int CategoryID)
         {
-            return _CategoryRepository.Find(CategoryID);
+            return await _CategoryRepository.FindAsync(CategoryID);
         }
 
-        public int? GetCategoryIDByCategoryName(string CategoryName)
+        public async Task<int?> GetCategoryIDByCategoryNameAsync(string CategoryName)
         {
-            return _CategoryRepository.GetCategoryIDByCategoryName(CategoryName);
+            return await _CategoryRepository.GetCategoryIDByCategoryNameAsync(CategoryName);
         }
 
-        public string GetCategoryNameByCategoryID(int CategoryID)
+        public async Task<string> GetCategoryNameByCategoryIDAsync(int CategoryID)
         {
-            return _CategoryRepository.GetCategoryNameByCategoryID(CategoryID);
+            return await _CategoryRepository.GetCategoryNameByCategoryIDAsync(CategoryID);
         }
 
     }

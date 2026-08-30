@@ -10,10 +10,10 @@ namespace DataAccess_WLRS.Interface
 {
     public interface ITrustedHubs :IGenericRepository<clsTrustedHubsEntities>
     {
-        DataTable GetAllHubsName();
+        Task<DataTable> GetAllHubsNameAsync();
 
-        int GetHubIDByHubName(string hubName);
-        string GetHubNameByHubID(int HubID);
+        Task<int> GetHubIDByHubNameAsync(string hubName);
+        Task<string> GetHubNameByHubIDAsync(int HubID);
         string GetAddressByHubName(string hubName);
 
         string GetContactNumberByHubName(string hubName);

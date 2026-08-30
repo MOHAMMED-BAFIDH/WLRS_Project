@@ -219,7 +219,7 @@
             this.btnAddItem.Name = "btnAddItem";
             this.btnAddItem.Size = new System.Drawing.Size(156, 33);
             this.btnAddItem.TabIndex = 73;
-            this.btnAddItem.Text = "أضافة مفقود";
+            this.btnAddItem.Text = "أضافة بلاغ";
             this.btnAddItem.Click += new System.EventHandler(this.btnAddItem_Click);
             // 
             // LostItems

@@ -26,11 +26,11 @@ namespace WLRS_Project.Admin
             this.Close();
         }
 
-        private void LoadDataAdmin()
+        private async void LoadDataAdmin()
         {
             clsTrustedHubs_BLL TrustedHubs = new clsTrustedHubs_BLL();
 
-            _dtAllAdmin = TrustedHubs.GetTrurstedHubs();
+            _dtAllAdmin =await TrustedHubs.GetTrurstedHubsAsync();
 
             dgvAdmin.DataSource = _dtAllAdmin;
 

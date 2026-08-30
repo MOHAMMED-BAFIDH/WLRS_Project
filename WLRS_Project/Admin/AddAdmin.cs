@@ -39,9 +39,9 @@ namespace WLRS_Project.Admin
             Mode = enMode.Update;
         }
 
-        private void LoadDataHub()
+        private async void LoadDataHub()
         {
-            _TrustedHubsEntities = _TrustedHubs.FindHub(_HubID);
+            _TrustedHubsEntities =await _TrustedHubs.FindHub(_HubID);
             txtHubName.Text = _TrustedHubsEntities.HubName;
             txtHubAddress.Text = _TrustedHubsEntities.AddressDetails;
             txtHubPhone.Text = _TrustedHubsEntities.ContactNumber;
@@ -65,7 +65,7 @@ namespace WLRS_Project.Admin
             this.Close();
         }
 
-        private void btnAdd_Click(object sender, EventArgs e)
+        private async void btnAdd_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren()) { return; }
 
@@ -75,7 +75,7 @@ namespace WLRS_Project.Admin
 
             if (Mode == enMode.AddNew)
             {
-                if (_TrustedHubs.Save(_TrustedHubsEntities))
+                if ( await _TrustedHubs.Save(_TrustedHubsEntities))
                 {
                     MessageBox.Show("تم أضافة قسم", "تمت العملية",MessageBoxButtons.OK,MessageBoxIcon.Information);
 
@@ -93,7 +93,7 @@ namespace WLRS_Project.Admin
             else
             {
                 _TrustedHubsEntities.Mode = global::enMode.Update;
-                if (_TrustedHubs.Save(_TrustedHubsEntities))
+                if (await _TrustedHubs.Save(_TrustedHubsEntities))
                 {
                     MessageBox.Show("تم التعديل على القسم", "تمت العملية", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
